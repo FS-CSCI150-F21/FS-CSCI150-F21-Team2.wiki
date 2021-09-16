@@ -15,7 +15,6 @@ This project will serve as a way to minimize mistakes regarding precious resourc
 individual garden. By using live data collection and AI processing, this project will be able to be adapted to many different scenarios, allowing a
 larger user base.
 
-This is a test - Ryan
 
    ### 1.3 Overview
 This project consists of several parts working in unison. The physical components (Sensors), A Database, A Machine Learning/AI Program, a web server
