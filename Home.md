@@ -37,3 +37,5 @@ This project consists of several parts working in unison. The physical component
    ### 3.6 Animal Detection
 
    ### 3.7 Weed Detection
+
+   ### 3.8 Database
