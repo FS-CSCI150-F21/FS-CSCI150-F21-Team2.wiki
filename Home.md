@@ -22,7 +22,7 @@ This project consists of several parts working in unison. The physical component
 
    ### 2.2 Users
 
-   ### 2.3 Design and Implementation Constrains
+   ### 2.3 Design and Implementation Constraints
  
    ### 2.4 Assumptions and Dependencies
 
