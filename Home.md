@@ -30,12 +30,10 @@ This project consists of several parts working in unison. The physical component
 
    ### 3.3 Push Notifications
 
-   ### 3.4 Watering Schedule Tracking
+   ### 3.4 Automatic Watering
 
-   ### 3.5 Automatic Watering
+   ### 3.5 Animal Detection
 
-   ### 3.6 Animal Detection
+   ### 3.6 Weed Detection
 
-   ### 3.7 Weed Detection
-
-   ### 3.8 Database
+   ### 3.7 Database
