@@ -23,3 +23,17 @@ This project consists of several parts working in unison. The physical component
    ### 2.2 Users
 
 ## 3. Requirements
+
+   ### 3.1 User Interface
+
+   ### 3.2 Physical Devices for Monitoring
+
+   ### 3.3 Push Notifications
+
+   ### 3.4 Watering Schedule Tracking
+
+   ### 3.5 Automatic Watering
+
+   ### 3.6 Animal Detection
+
+   ### 3.7 Weed Detection
