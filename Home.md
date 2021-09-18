@@ -1,4 +1,4 @@
-# AI Powered Garden Management System
+# Smrt Grdyn | AI Powered Garden Management System
 
 ## 1. Introduction
  Smrt Grdyn is a AI powered Garden Management System that allows users to monitor the status of their garden at anytime from anywhere. This section is intended to give the reader a general idea of this product and its features, philosophy, and overall design. 
