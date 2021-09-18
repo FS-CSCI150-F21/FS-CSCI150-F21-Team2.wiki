@@ -9,6 +9,7 @@
 
    ### 1.2 Scope
   This product is intended for use as a personal Garden management system. The term "personal" here refers to a small garden that would be found in a private residence. This product currently does not provide support for industrial agriculture requirements. Services provided by this product include, Intrusion Detection, Soil Humidity Status Monitoring, Soil PH Status Monitoring, Watering Management. The service titled "Intrusion Detection" refers to this products ability to determine whether an invasive species, colloquially known as "weeds", or small mammals such as squires or rabbits are detected, and promptly notify the end user or client.
+
    The monitoring services denote the products ability to retrieve the physical status of the garden via physical sensors, and relay that information to client upon request. The cornerstone of this product is the Water Management service, as this feature can be automated. The Water Management feature works in conjunction with the Soil Humidity Sensor to ensure the the soil maintains an appropriate moisture to encourage effective plant growth. All of these services will be explained and illustrated in this document.
 
    ### 1.3 Overview
