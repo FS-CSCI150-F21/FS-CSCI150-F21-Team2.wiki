@@ -35,10 +35,10 @@ For developers of this product it is recommended to start with Section 2.3 to ac
 
 An embedded Linux system (Raspberry Pi Zero W) will be used to control several IO (inputs and outputs) of the system to either collect data using sensors for our database or control the water valve for watering. The following is a list of the sensor suite used for the project:
 
-1. Temperature Sensor
-2. Soil Moisture Sensor
-3. Water Flow Meter
-4. Soil pH sensing circuit
+* Temperature Sensor
+* Soil Moisture Sensor
+* Water Flow Meter
+* Soil pH sensing circuit
 
 
    ### 3.3 Push Notifications
