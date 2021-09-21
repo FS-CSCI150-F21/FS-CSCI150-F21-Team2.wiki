@@ -39,6 +39,10 @@ For developers of this product it is recommended to start with Section 2.3 to ac
 
    ### 3.5 Animal Detection
 
+A camera will be used in combination with computer vision technologies such as OpenCV to recognize any animals that are present in the garden. If an animal is detected in the garden then the user will get an optional push notification alerting them of such, along with a picture of the detected animal. This will allow the user to protect their garden from local wildlife that may eat their plants. An automated system will also be available which makes noise when an animal is detected in an attempt to scare them off.
+
    ### 3.6 Weed Detection
+
+A camera will be used in combination with computer vision technologies such as OpenCV to recognize any weeds that are growing in the garden. This weed detection will be able to distinguish between the desired plants and weeds in the garden and alert the user of any suspected weeds.
 
    ### 3.7 Database
