@@ -21,8 +21,8 @@ For developers of this product it is recommended to start with Section 2.3 to ac
 
    ### 2.1 Product Components
 
-    #### Hardware Components
-    #### Software Components
+    - Hardware Components
+    - Software Components
 
    ### 2.2 Users
 
