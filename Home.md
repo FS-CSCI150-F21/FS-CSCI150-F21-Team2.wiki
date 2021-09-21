@@ -38,7 +38,8 @@ An embedded Linux system (Raspberry Pi Zero W) will be used to control several I
 1. Temperature Sensor
 2. Soil Moisture Sensor
 3. Water Flow Meter
-4. 
+4. Soil pH sensing circuit
+
 
    ### 3.3 Push Notifications
 
