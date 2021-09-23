@@ -49,6 +49,8 @@ The users envisioned for this project will be people who have a smaller garden i
    * Software Limitations
 
    * Hardware Limitations
+
+   * Other Limitations
  
    ### 2.4 Assumptions and Dependencies
 
