@@ -60,6 +60,8 @@ An embedded Linux system (Raspberry Pi Zero W) will be used to control several I
 
 This specific sensor uses a one-wire data transmission model which the Raspberry Pi supports. Once the Raspberry Pi collects the temperature information, it will serve it up to the database on the server. This information should be gathered in a preset, but modifiable period. If the user would like to see this information, a new request to the physical system should be made to collect the most recent information (for all data). 
 
+Note: A temperature sensor is being used over pulling the weather information from the internet because the temperature sensor will be more accurate for the location of the garden.
+
    * Capacitive Soil Moisture Sensor
 
 A capacitive soil moisture sensor was chosen over a resistive one for this project because it is a lot more durable. A resistive sensor measures the resistance between two exposed probes which allows for corrosion and oxidation. A capacitive sensor, on the other hand, measures the change in capacitance, meaning it depends on a dielectric material in between two conducting plates. Those two plates can be thought of as a protective layer for the material inside. 
@@ -79,7 +81,7 @@ This system should be able to display as close as possible to real-time water fl
 
    ### 3.4 Automatic Watering
 
-A solenoid valve will be used to open and close a way for water to travel through the water lines. The system will be calibrated to when the solenoid is set to a true or false, the controller will send a signal to the server telling it that the water is on or off respectively. To add some safeguards to the system, the water flow meters will be used in series with the solenoid valves. If the flow meters are detecting the flow of water in the lines but the solenoid valve is registering as off or closed, then something must be wrong in the system. This could mean a break in the water line, a bad solenoid, or a reverse in polarity for the valves.
+A solenoid valve will be used to open and close a way for water to travel through the water lines. The system will be calibrated to when the solenoid is set to a true or false, the controller will send a signal to the server telling it that the water is on or off respectively. To add some safeguards to the system, the water flow meters will be used in series with the solenoid valves. If the flow meters are detecting the flow of water in the lines but the solenoid valve is registering as off or closed, then something must be wrong in the system. This could mean a break in the waterline, a bad solenoid, or a reverse in polarity for the valves.
 
 
 
