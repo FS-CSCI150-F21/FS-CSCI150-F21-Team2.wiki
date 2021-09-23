@@ -22,7 +22,7 @@ For developers of this product, it is recommended to start with Section 2.3 to a
    ### 2.1 Product Components
    * Hardware Components
 
-This project uses an Embedded Linux-enabled board with built-in wifi and Bluetooth. This will serve as the brains of the operation to interface with sensors to collect data. The board of choice is powerful for its price but can be limited in its own capacity. One of these limitations is the lack of an on-board ADC (analog to digital converter).
+This project uses an Embedded Linux-enabled board with built-in wifi and Bluetooth. This will serve as the brains of the operation to interface with sensors to collect data. The board of choice is powerful for its price but can be limited in its own capacity. One of these limitations is the lack of an on-board ADC (analog to digital converter). Some of the sensors will require an Analog Input on the board like the water flow meter. To accomplish this, an additional ADC IC Chip like the ADS1115 will be used by connecting it to the I2C bus on the board.
 
    * Software Components
 
