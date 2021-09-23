@@ -46,15 +46,15 @@ Here is a list of components:
 The users envisioned for this project will be people who have a smaller garden in their backyard who want to take care of and have that garden but may not have the time to or the ability to dedicate time to the garden's maintenance, such as watering.
    ### 2.3 Design and Implementation Constraints
 
-   * Software Limitations
+#### Software Limitations
 
-Due to the lower power nature of the Raspberry Pi, the software will have to be designed to work efficiently and not take up too many resources. Certain features that use image processing, such as animal detection and weed detection, are going to use much more processing power than more basic features such as automatic watering and sensor conditions monitoring. This means that real-time monitoring of the garden must be done on small portions of the video feed instead of the entire video feed to ensure there are ample resources for other features to run.
+   * Due to the lower power nature of the Raspberry Pi, the software will have to be designed to work efficiently and not take up too many resources. Certain features that use image processing, such as animal detection and weed detection, are going to use much more processing power than more basic features such as automatic watering and sensor conditions monitoring. This means that real-time monitoring of the garden must be done on small portions of the video feed instead of the entire video feed to ensure there are ample resources for other features to run.
 
-   * Hardware Limitations
+#### Hardware Limitations
 
-   * Other Limitations
+#### Other Limitations
 
-Since the entirety of this project revolves around being able to interact with the Raspberry Pi over the internet, the garden must have access to the internet to be remotely controlled. This imposes a limitation on the location of the device as it must have access through the internet by way of the wireless access point or 4G LTE connectivity.
+* Since the entirety of this project revolves around being able to interact with the Raspberry Pi over the internet, the garden must have access to the internet to be remotely controlled. This imposes a limitation on the location of the device as it must have access through the internet by way of the wireless access point or 4G LTE connectivity.
  
    ### 2.4 Assumptions and Dependencies
 
