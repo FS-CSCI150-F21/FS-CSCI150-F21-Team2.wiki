@@ -57,10 +57,15 @@ Here is a list of components:
 An embedded Linux system (Raspberry Pi Zero W) will be used to control several IO (inputs and outputs) of the system to either collect data using sensors for our database or control the water valve for watering. The following is a list of the sensor suite used for the project:
 
    * Temperature Sensor
+
 This specific sensor uses a one-wire data transmission model which the Raspberry Pi supports. Once the Raspberry Pi collects the temperature information, it will serve it up to the database on the server.
-   * Soil Moisture Sensor
+
+   * Capacitive Soil Moisture Sensor
+
+A capacitive soil moisture sensor was chosen over a resistive one for this project because it is a lot more durable. A resistive sensor measures the resistance between two exposed probes which allows for corrosion and oxidation. A capacitive sensor on the other hand, measures the change in capacitance, meaning it depends on a dielectric material in between two conducting plates. Those two plates can be thought of as a protective layer for the material inside. 
 
    * Water Flow Meter
+
 
    * Soil pH sensing circuit
 
