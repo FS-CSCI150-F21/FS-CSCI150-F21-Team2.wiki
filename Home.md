@@ -95,7 +95,30 @@ This system should be able to display as close as possible to real-time water fl
    * Soil pH sensing circuit
 
 
-   ### 3.3 Push Notifications
+   ### 3.3 Notifications
+3.3 Notifications
+
+There are various issues the user gets notified about. Notifications of this version will appear on the User Interface after the user logs in. Future plans include push notifications to the Users mobile device as well. 
+Notifications Include:
+
+    Water being turned On/Off
+    Possible Water Leak Detected
+    Small Mammal Intrusion Detection
+    Weed Detection Notifications
+
+Water Turned On/Off
+
+This system is designed to determine when the garden needs to be watered, and will turn the water on or off depending on need. The need is to be determined by the Soil Moisture detection values. The User only receives this notification when the Solenoid controlling the water value is turned On or Off.
+
+Water Leak
+
+The notification for this issue is sent out if a number of conditions exist. Under ideal conditions, the data from the water flow sensor is consistent and unchanging, unless the water is turned On/Off. If the Solenoid is turned off, and it is detected that the flow of water has not stopped, or has reached the minimum value can indicate a leak somewhere in the water lines. Alternatively, if the soil moisture is detected to be rising while the water is off, this could also be an indication of a leak. For this case, it will also use a weather service API to determine whether it is currently raining or not.
+
+Small Mammal Intrusion/Weed Detection
+
+Using openCV on the raspberry pi controller, this system is able to detect potential weed growth, and small mammals such as rabbits and squirrels. For weeds, this is determined by openCV processing images and detecting change in “unauthorized” areas. An “Authorized area” denotes  a section of the garden that plants are expected to grow, and any detected slow changes over time are acceptable. Growth outside of the areas may be due to weeds, spread seeds, or a number of other factors which will result in a notification sent to the user. Small mammal detection works in a similar fashion, but the change in images detected will exceed a determined threshold. Since plants grow slowly, this “excessive” change would indicate a foreign body, and this too will result in a notification sent to the user.
+
+All notifications are sent to the user via their “portal” or homepage when they log in, future plans include push notifications to the users mobile device.
 
    ### 3.4 Automatic Watering
 
