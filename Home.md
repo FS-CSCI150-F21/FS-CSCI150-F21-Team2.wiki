@@ -46,13 +46,13 @@ Here is a list of components:
 The users envisioned for this project will be people who have a smaller garden in their backyard who want to take care of and have that garden but may not have the time to or the ability to dedicate time to the garden's maintenance, such as watering.
    ### 2.3 Design and Implementation Constraints
 
-   #### * Processing Power
+   * Processing Power
 
-   #### * Price
+   * Price
 
-   #### * Size
+   * Size
 
-   #### * Location
+   * Location
  
    ### 2.4 Assumptions and Dependencies
 
