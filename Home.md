@@ -51,7 +51,7 @@ The users envisioned for this project will be people who have a smaller garden i
 ## 3. Requirements
 
    ### 3.1 User Interface
-
+The user interface will consist of an existing login page with a simple username and password layout. Following the users login they will be presented with a page showing the most recent information received from the databases sorted into the categories of water usage, humidity, temperature and ph all separated into graphs that will display the data for the day as it progresses. An additional tab will be available to display a history of up to a few months for each category.
    ### 3.2 Physical Devices for Monitoring
 
 An embedded Linux system (Raspberry Pi Zero W) will be used to control several IO (inputs and outputs) of the system to either collect data using sensors for our database or control the water valve for watering. The following is a list of the sensor suite used for the project:
