@@ -56,7 +56,8 @@ The users envisioned for this project will be people who have a smaller garden i
 
 * Since the entirety of this project revolves around being able to interact with the Raspberry Pi over the internet, the garden must have access to the internet to be remotely controlled. This imposes a limitation on the location of the device as it must have access through the internet by way of the wireless access point or 4G LTE connectivity.
 
-   ### 2.4 Assumptions and Dependencies
+
+### 2.4 Assumptions and Dependencies
 
    * The sensors and hardware we intend to use won't change
    * Hardware works well with out system
