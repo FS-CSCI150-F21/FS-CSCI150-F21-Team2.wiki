@@ -58,17 +58,19 @@ An embedded Linux system (Raspberry Pi Zero W) will be used to control several I
 
    * Temperature Sensor
 
-This specific sensor uses a one-wire data transmission model which the Raspberry Pi supports. Once the Raspberry Pi collects the temperature information, it will serve it up to the database on the server.
+This specific sensor uses a one-wire data transmission model which the Raspberry Pi supports. Once the Raspberry Pi collects the temperature information, it will serve it up to the database on the server. This information should be gathered in a preset, but modifiable period. If the user would like to see this information, a new request to the physical system should be made to collect the most recent information (for all data). 
 
    * Capacitive Soil Moisture Sensor
 
-A capacitive soil moisture sensor was chosen over a resistive one for this project because it is a lot more durable. A resistive sensor measures the resistance between two exposed probes which allows for corrosion and oxidation. A capacitive sensor on the other hand, measures the change in capacitance, meaning it depends on a dielectric material in between two conducting plates. Those two plates can be thought of as a protective layer for the material inside. 
+A capacitive soil moisture sensor was chosen over a resistive one for this project because it is a lot more durable. A resistive sensor measures the resistance between two exposed probes which allows for corrosion and oxidation. A capacitive sensor, on the other hand, measures the change in capacitance, meaning it depends on a dielectric material in between two conducting plates. Those two plates can be thought of as a protective layer for the material inside. 
 
-This information is collected through an analog input on the Raspberry Pi's added ADC which is then translated by the Raspberry Pi using a specific library for proper data collection.
+This information is collected through an analog input on the Raspberry Pi's added ADC which is then translated by the Raspberry Pi using a specific library for proper data collection. Delivery of the data should be treated similarly to that of the temperature sensor.
 
    * Water Flow Meter
 
-This is a hall-effect sensor and is another analog device that will send information about how fast the water is going through the water lines. For this application, we are checking the speed and making sure it is under some threshold. If the water flow is too fast, it is likely because a sprinkler head is broken or there is a broken water line. Data will be collected a similar manner as the soil moisture sensor.
+This is a hall-effect sensor and is another analog device that will send information about how fast the water is going through the water lines. For this application, we are checking the speed and making sure it is under some threshold. If the water flow is too fast, it is likely because a sprinkler head is broken or there is a broken water line. Data will be collected in a similar manner as the soil moisture sensor.
+
+This system should be able to display as close as possible to real-time water flow when requested by the user at the front end.
 
    * Soil pH sensing circuit
 
@@ -76,6 +78,10 @@ This is a hall-effect sensor and is another analog device that will send informa
    ### 3.3 Push Notifications
 
    ### 3.4 Automatic Watering
+
+A solenoid valve will be used to open and close a way for water to travel through the water lines. The system will be calibrated to when the solenoid is set to a true or false, the controller will send a signal to the server telling it that the water is on or off respectively. To add some safeguards to the system, the water flow meters will be used in series with the solenoid valves. If the flow meters are detecting the flow of water in the lines but the solenoid valve is registering as off or closed, then something must be wrong in the system. This could mean a break in the water line, a bad solenoid, or a reverse in polarity for the valves.
+
+
 
    ### 3.5 Animal Detection
 
