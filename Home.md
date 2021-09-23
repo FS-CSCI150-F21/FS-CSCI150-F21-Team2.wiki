@@ -53,6 +53,13 @@ The users envisioned for this project will be people who have a smaller garden i
    * Other Limitations
  
    ### 2.4 Assumptions and Dependencies
+-The sensors and hardware we intend to use won't change and will work well with our system and sending the proper information
+-The garden being used will be small and won't cause issue with the hardware 
+-Wifi will be available
+-Front end will rely on database for information to display on the user interface and connect to the database properly
+-Database relies on the hardware for information on the garden and to send to the front end
+-All of our separate hardware components will work properly in the given environment
+
 
 ## 3. Requirements
 
