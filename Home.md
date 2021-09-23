@@ -64,8 +64,11 @@ This specific sensor uses a one-wire data transmission model which the Raspberry
 
 A capacitive soil moisture sensor was chosen over a resistive one for this project because it is a lot more durable. A resistive sensor measures the resistance between two exposed probes which allows for corrosion and oxidation. A capacitive sensor on the other hand, measures the change in capacitance, meaning it depends on a dielectric material in between two conducting plates. Those two plates can be thought of as a protective layer for the material inside. 
 
+This information is collected through an analog input on the Raspberry Pi's added ADC which is then translated by the Raspberry Pi using a specific library for proper data collection.
+
    * Water Flow Meter
 
+This is a hall-effect sensor and is another analog device that will send information about how fast the water is going through the water lines. For this application, we are checking the speed and making sure it is under some threshold. If the water flow is too fast, it is likely because a sprinkler head is broken or there is a broken water line. Data will be collected a similar manner as the soil moisture sensor.
 
    * Soil pH sensing circuit
 
