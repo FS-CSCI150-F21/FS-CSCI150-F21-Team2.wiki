@@ -27,12 +27,14 @@ This project uses an Embedded Linux-enabled board with built-in wifi and Bluetoo
 Here is a list of components:
 
       * RASPBERRY PI ZERO W BCM2835
-      * PLASTIC WATER SOLENOID VALVE - 1
-      * TRANS NPN DARL 60V 5A TO-220
+      * 5MP RASPBERRY PI CAMERA
+      * PLASTIC WATER SOLENOID VALVE 
+      * TRANSISTOR NPN DARL 60V 5A TO-220
       * DIODE GEN PURP 50V 1A DO41
       * WATER FLOW SENSOR YF-B3
       * IC ADC 10BIT SAR 16SOIC
       * DIODE GEN PURP 50V 1A DO41
+      * Blank Distribution Tubing Watering Drip Kit
 
 
    * **Software Components**
