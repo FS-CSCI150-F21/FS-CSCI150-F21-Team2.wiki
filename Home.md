@@ -52,6 +52,12 @@ The users envisioned for this project will be people who have a smaller garden i
 
 #### Hardware Limitations
 
+   * The Raspberry Pi Zero W does not have a built-in Analog to Digital Converters (ADC). This means that an additional IC Chip will be required to be integrated into the system through the I2C bus. The Raspberry Pi also is limited with the I2C bus, so it requires an additional setup step to enable I2C on the Raspberry Pi. The sensors that depend on an analog input at the controller are a temperature sensor, soil moisture sensor, and flow meter sensor. 
+   * The controller also only has a limited amount of Digital Inputs/Outputs. Depending on the required Digital Inputs and Outputs required, an additional IO expander will have to be added to the I2C bus.
+
+With these limitations, the scalability of a single controller is limited in size.
+
+
 #### Other Limitations
 
 * Since the entirety of this project revolves around being able to interact with the Raspberry Pi over the internet, the garden must have access to the internet to be remotely controlled. This imposes a limitation on the location of the device as it must have access through the internet by way of the wireless access point or 4G LTE connectivity.
