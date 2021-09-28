@@ -39,9 +39,6 @@ Here is a list of components:
       * DS18B20 Temperature Sensor
       * Capacitive Soil Moisture Sensor Module
 
-
-   * **Software Components**
-
    ### 2.2 Users
 The users envisioned for this project will be people who have a smaller garden in their backyard who want to take care of and have that garden but may not have the time to or the ability to dedicate time to the garden's maintenance, such as watering.
    ### 2.3 Design and Implementation Constraints
@@ -101,7 +98,6 @@ This is a hall-effect sensor and is another analog device that will send informa
 
 This system should be able to display as close as possible to real-time water flow when requested by the user at the front end.
 
-   * Soil pH sensing circuit
 
 
    ### 3.3 Notifications
