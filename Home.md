@@ -127,7 +127,7 @@ All notifications are sent to the user via their “portal” or homepage when t
 
    ### 3.4 Automatic Watering
 
-A solenoid valve will be used to open and close a way for water to travel through the water lines. The system will be calibrated to when the solenoid is set to a true or false, the controller will send a signal to the server telling it that the water is on or off respectively. To add some safeguards to the system, the water flow meters will be used in series with the solenoid valves. If the flow meters are detecting the flow of water in the lines but the solenoid valve is registering as off or closed, then something must be wrong in the system. This could mean a break in the waterline, a bad solenoid, or a reverse in polarity for the valves. If this is the case, a notification should be sent out to the user admin(s) requesting them to fix the issue as soon as possible.
+A solenoid valve will be used to open and close a way for water to travel through the water lines. Instead of using a sensor to detect weather the garden is currently watering, the solenoid will be used to determine what is sent to the server. If the solenoid is closed, then the watering is off and vice versa. To add some safeguards to the system, the water flow meters will be used in series with the solenoid valves. If the flow meters are detecting the flow of water in the lines but the solenoid valve is registering as off or closed, then something must be wrong in the system. This could mean a break in the waterline, a bad solenoid, or a reverse in polarity for the valves. If this is the case, a notification should be sent out to the user admin(s) requesting them to fix the issue as soon as possible.
 
 
 
