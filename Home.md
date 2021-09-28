@@ -45,7 +45,7 @@ The users envisioned for this project will be people who have a smaller garden i
 
 #### Software Limitations
 
-   * Due to the lower power nature of the Raspberry Pi, the software will have to be designed to work efficiently and not take up too many resources. Certain features that use image processing, such as animal detection and weed detection, are going to use much more processing power than more basic features such as automatic watering and sensor conditions monitoring. This means that real-time monitoring of the garden must be done on small portions of the video feed instead of the entire video feed to ensure there are ample resources for other features to run.
+   * Due to the low-power nature of the Raspberry Pi, the software will have to be designed to work efficiently and not take up too many resources. Certain features that use image processing, such as animal detection and weed detection, are going to use much more processing power than more basic features such as automatic watering and sensor conditions monitoring. This means that real-time monitoring of the garden must be done on small portions of the video feed instead of the entire video feed to ensure there are ample resources for other features to run.
 
 #### Hardware Limitations
 
