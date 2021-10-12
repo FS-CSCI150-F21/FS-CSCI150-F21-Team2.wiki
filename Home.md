@@ -1,4 +1,4 @@
-# **Smrt Grdyn | AI-Powered Garden Management System**
+# **Smrt Grdyn | Garden Management System**
 
 ## 1. **Introduction**
  Smrt Grdyn is a Personal Gardening Management System that allows users to remotely track the status of their garden. 
