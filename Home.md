@@ -1,16 +1,13 @@
 # **Smrt Grdyn | AI-Powered Garden Management System**
 
 ## 1. **Introduction**
- Smrt Grdyn is an AI-powered Garden Management System that allows users to monitor the status of their garden at anytime from anywhere. This section is intended to give the reader a general idea of this product and its features, philosophy, and overall design. 
+ Smrt Grdyn is a Personal Gardening Management System that allows users to remotely track the status of their garden. 
 
 ### 1.1 **Purpose**
-  This documentation is intended to give the reader a stronger understanding of the product, its components, uses, and limitations. Included in this document should be general design specifications that denote all the interconnected components, as well as more specialized design documents that pertain to each of the components included. The reader will also be able to find guides on how to use set up, and use this system, and how to understand the product's User Interface.
-   This is document is not intended to be used as a construction or de-construction reference for the system as a whole and is not a guide on how to make un-approved modifications to the product. Any and all modifications to the system will be done at the user's own risk.
+  The purpose of this document is to provide a clear description of this system and its components. It will address the physical and logical components of the system, and their respective constraints. This is intended to give User’s of the system a more in depth understanding of the product, and to provide developers a reference to the systems general structure.
 
    ### 1.2 **Scope**
-  This product is intended for use as a personal Garden management system. The term "personal" here refers to a small garden that would be found in a private residence. This product currently does not provide support for industrial agriculture requirements. Services provided by this product include Intrusion Detection, Soil Humidity Status Monitoring, Soil PH Status Monitoring, Watering Management. The service titled "Intrusion Detection" refers to this product's ability to determine whether an invasive species, colloquially known as "weeds", or small mammals such as squires or rabbits are detected, and promptly notify the end-user or client.
-
-   The monitoring services denote the product's ability to retrieve metrics from the garden via physical sensors (i.e. water flow, water on/off, temperature), and relay that information to the client upon request. The cornerstone of this product is the Water Management service, as this feature can be automated. The Water Management feature works in conjunction with the Soil Humidity Sensor to ensure the soil maintains appropriate moisture to encourage effective plant growth. All of these services will be explained and illustrated in this document.
+  Smrt Grdyn is designed to help Users monitor the status of their garden at any time from anywhere, and manage their water usage. Many places have a limited amount of water they can receive and use, this system was designed with that in mind. Agriculture is a huge part of Central Californian culture, and many people have, and tend to their own gardens. This system seeks to aid users with management of their gardens, by not only providing them with crucial information, but also to efficiently manage their water usage. 
 
    ### 1.3 **Overview**
    The rest of this document will contain apt descriptions of the key features of the product as well as the requirements that went into designing the system. In the following sections, a mix of technical and non-technical explanations and descriptions of the product, and its various components will be provided. This document is to serve as a reference to the developers of the product as well as a general reference document to the client or user of the product. 
