@@ -108,4 +108,4 @@ The server will verify that the garden is registered and store the data respecti
 The server will also update the garden information to maintain a current Host Name and port number to ensure that any signals will be able to reach the physical board.
 
 ## UML Dataflow Diagram
-![A UML Dataflow Diagram for SmrtGrdyn Server](ServerDataflowUML.png)
+![A UML Dataflow Diagram for SmrtGrdyn Server](https://raw.githubusercontent.com/FS-CSCI150-F21/FS-CSCI150-F21-Team2/main/ServerDataflowUML.png)
