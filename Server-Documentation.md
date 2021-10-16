@@ -55,20 +55,24 @@ _Story:_ The user should be able to request a live snapshot of the data being re
 _Dev Notes:_ A post request will have to be made to the server for each of these actions. For clarity, these actions mean, Viewing the Latest Saved Data, Viewing A Live Snapshot of the data, Viewing Historical Data, and manually turning the water on or off. With the exception of the last action, all actions are regarding accessing data, therefore these Posts requests may be made to the same API endpoint. To Post request must contain a JSON containing the fields id and option: ie { id: “(example UUID)”, option: ‘live’}. The option field can contain one of 3 values:
 Latest, Live, or History. For the History option, a start and end field must also be included, and these have to denote the start and end of the range of data being requested. 
 Example:  
+```json
 {  
-  ‘id’ : ‘csd8-ski9-aala-00a9’,  
-  ‘option’ : ‘history’,   
-  ‘start’ : ‘2021-10-11T06:05:22+00:00’,  
-  ‘end’ : ‘2021-10-15T06:05:22+00:00’  
+  "id":"csd8-ski9-aala-00a9",  
+  "option":"history",   
+  "start":"2021-10-11T06:05:22+00:00",  
+  "end":"2021-10-15T06:05:22+00:00"  
 }  
+```
   
 All responses from the server will contain a JSON containing a list of all the requested data.
 For the Water On/Off signal, the Post Request must be made to another API endpoint (TBD). This request will contain 2 fields, 1 for id, and 1 containing the desired state of the water as a boolean value. True denotes the water should be on, while false denotes the water to be turned off. 
 Example:  
+```json
 {  
- ‘id’ : ‘csd8-ski9-aala-00a9’,  
- ‘wateractive’ : ‘false’  
+ "id":"csd8-ski9-aala-00a9",  
+ "wateractive":"false"  
 }  
+```
 In the case of a “Live” option, or a Water On/Off request, the server then retrieves the Raspberry Pi’s address using the provided UUID, and relays the request to the garden. The raspberry pi then determines the appropriate course of action, and returns a response accordingly. This response to the server is then relayed to the user.
 All requests sent to the garden will be via a Java “Socket”, which requires a Host name, and a Port number to work.
 
@@ -106,7 +110,7 @@ wateractive (boolean)
 
 The Respective Database Table should look like:
 |UUID|Timestamp|phbalance|soilmoisture|temperature|waterflow|wateractive|
-|----|---------|---------|------------|-----------|---------|---------|
+|:----:|:---------:|:---------:|:------------:|:-----------:|:---------:|:---------:|
 |dasd-asda-1d1d-asc1|"2021-10-16T06:05:22+00:00"|7.0|10.2|64|15|false|
   
   
