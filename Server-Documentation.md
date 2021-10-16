@@ -107,3 +107,5 @@ wateractive (boolean)
 The server will verify that the garden is registered and store the data respectively
 The server will also update the garden information to maintain a current Host Name and port number to ensure that any signals will be able to reach the physical board.
 
+## UML Dataflow Diagram
+![A UML Dataflow Diagram for SmrtGrdyn Server](https://drive.google.com/file/d/1ft06ksfeKdeV47mQto0wJNYdk0sGES52/view?usp=sharing)
