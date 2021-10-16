@@ -58,8 +58,8 @@ Example:
 {  
   ‘id’ : ‘csd8-ski9-aala-00a9’,  
   ‘option’ : ‘history’,   
-  ‘start’ : ‘09-15-2021-T08:00:00’,  
-  ‘end’ : ‘09-15-2021-T08:00:00’  
+  ‘start’ : ‘2021-10-11T06:05:22+00:00’,  
+  ‘end’ : ‘2021-10-15T06:05:22+00:00’  
 }  
   
 All responses from the server will contain a JSON containing a list of all the requested data.
@@ -100,9 +100,16 @@ _Story:_ The garden shall be able to send the data gathered by the sensor suite 
 _Dev Notes:_ The Raspberry Pi will send data at regular intervals via a Post Request. The REQUIRED data from each request is: The UUID, and a Timestamp. All other fields may be left blank. Other fields that can be included are:
 phbalance (double)
 soilmoisture (double)
-wemperature (double)
+temperature (double)
 waterflow (double)
 wateractive (boolean)
+
+The Respective Database Table should look like:
+|UUID|Timestamp|phbalance|soilmoisture|temperature|waterflow|wateractive|
+|----|---------|---------|------------|-----------|---------|---------|
+|dasd-asda-1d1d-asc1|"2021-10-16T06:05:22+00:00"|7.0|10.2|64|15|false|
+  
+  
 
 The server will verify that the garden is registered and store the data respectively
 The server will also update the garden information to maintain a current Host Name and port number to ensure that any signals will be able to reach the physical board.
