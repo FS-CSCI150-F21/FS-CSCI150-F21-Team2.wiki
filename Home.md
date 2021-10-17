@@ -137,7 +137,7 @@ A camera will be used in combination with computer vision technologies such as O
 A camera will be used in combination with computer vision technologies such as OpenCV to recognize any weeds that are growing in the garden. This weed detection will be able to distinguish between the desired plants and weeds in the garden and alert the user of any suspected weeds.
 
    ### 3.7 Database
-The database uses three SQL tables to store data collected from the various hardware sensors as well as user data. The user table consists of usernames and passwords, the garden ownership table contains usernames (which references the user table) as well as a garden id associated with that user, and the garden table contains the garden id, the date/time of the recording, and a reading from each of the physical sensors discussed in 3.2. An example of each of the tables are shown below:
+The database uses four SQL tables to store data collected from the various hardware sensors as well as user data. The user table consists of usernames and passwords, the garden ownership table contains usernames (which references the user table) as well as a garden id associated with that user, and the garden table contains the garden id, the date/time of the recording, and a reading from each of the physical sensors discussed in 3.2. Lastly, a separate table will be used to store images from the animal detection system. An example of each of the tables are shown below:
 
 Username | Password
 ---|---
@@ -150,11 +150,17 @@ gardenUser1 | 1
 gardenUser1 | 3
 GreenFinger123 | 2
 
-Garden_ID | Date/Time | Water Flow | pH | Soil Moisture | Temperature | Image
----|---|---|---|---|---|---
-1 | 010520211500 | 0 | 7 | 15 | 95 | 1/img1.jpg
-1 | 010520211530 | 10 | 7 | 16 | 92 | 1/img2.jpg
-3 | 010520211530 | 0 | 7 | 13 | 92 | 3/img1.jpg
-2 | 010520211500 | 10 | 7 | 14 | 94| 2/img1.jpg
+Garden_ID | Date/Time | Water Flow | pH | Soil Moisture | Temperature 
+---|---|---|---|---|---
+1 | 010520211500 | 0 | 7 | 15 | 95 
+1 | 010520211530 | 10 | 7 | 16 | 92 
+3 | 010520211530 | 0 | 7 | 13 | 92 
+2 | 010520211500 | 10 | 7 | 14 | 94
 
-Each user has a unique user name that serves as the primary key for that table. This same value is then used in the garden ownership table to associate it with garden(s). Each user can show up many times in the garden ownership table, showing that they own multiple gardens. The garden has a similar unique identifier, the garden id, which is a numerical value assigned to each garden. This alone is not enough to distinguish each row, however, since each garden will have many readings. This means that for the garden data table, each row will have a key consisting of the garden id and the date/time of the reading. In other words, the garden ids are used in conjunction with a date and time to look up various recorded sensor data for a specific garden.
+Garden_ID | Date/Time | Image Path
+---|---|---
+1 | 010520211500 | 1/img1.jpg
+1 | 010520211530 | 1/img2.jpg
+3 | 010520211630 | 3/img1.jpg
+
+Each user has a unique user name that serves as the primary key for that table. This same value is then used in the garden ownership table to associate it with garden(s). Each user can show up many times in the garden ownership table, showing that they own multiple gardens. The garden has a similar unique identifier, the garden id, which is a numerical value assigned to each garden. This alone is not enough to distinguish each row in the sensor tables, however, since each garden will have many readings. This means that for the garden sensor data tables, each row will have a key consisting of the garden id and the date/time of the reading. In other words, the garden ids are used in conjunction with a date and time to look up various recorded sensor data for a specific garden.
