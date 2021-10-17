@@ -6,7 +6,11 @@ Registration
 
 ![](https://i.postimg.cc/SKLcCdYv/150-Image3.png)
 
+Dashboard
+
 ![](https://i.postimg.cc/KzFrHwyb/150image1.png)
+
+Individual Graphs
 
 ![](https://i.postimg.cc/PqHwXDVz/150-Image4.png)
 
