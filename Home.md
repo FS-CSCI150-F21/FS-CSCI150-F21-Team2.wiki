@@ -171,5 +171,5 @@ Each user has a unique user name that serves as the primary key for that table. 
    ### 4.2 Safety and Security Requirements
 
    ### 4.3 Software Quality Attributes 
-        #### 4.3.1 Adaptability
-        #### 4.3.2 Interoperability 
+   #### 4.3.1 Adaptability
+   #### 4.3.2 Interoperability 
