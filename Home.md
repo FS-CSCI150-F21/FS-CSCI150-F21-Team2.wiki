@@ -164,3 +164,12 @@ Garden_ID | Date/Time | Image Path
 3 | 010520211630 | 3/img1.jpg
 
 Each user has a unique user name that serves as the primary key for that table. This same value is then used in the garden ownership table to associate it with garden(s). Each user can show up many times in the garden ownership table, showing that they own multiple gardens. The garden has a similar unique identifier, the garden id, which is a numerical value assigned to each garden. This alone is not enough to distinguish each row in the sensor tables, however, since each garden will have many readings. This means that for the garden sensor data tables, each row will have a key consisting of the garden id and the date/time of the reading. In other words, the garden ids are used in conjunction with a date and time to look up various recorded sensor data for a specific garden.
+
+## 4. **Non-Functional Requirements**
+   ### 4.1 Performance Requirements
+        
+   ### 4.2 Safety and Security Requirements
+
+   ### 4.3 Software Quality Attributes 
+        #### 4.3.1 Adaptability
+        #### 4.3.2 Interoperability 
