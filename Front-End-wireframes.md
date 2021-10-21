@@ -19,4 +19,4 @@ Use Case diagram
 ![](https://i.postimg.cc/NMf2TccK/150-Image5.png)
 
 
-!["USE CASE"](https://drive.google.com/file/d/1mcQ6R8AZ0qN44GyTce8uZ4fPpqnlAjOQ/view?usp=sharing)
+!["USE CASE"]("https://drive.google.com/file/d/1mcQ6R8AZ0qN44GyTce8uZ4fPpqnlAjOQ/preview")
