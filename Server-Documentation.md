@@ -79,17 +79,34 @@ All requests sent to the garden will be via a Java “Socket”, which requires 
 
 ### Garden Registration:
 
-_Story:_ The user shall be able to register a garden with their user account. To do so, the user will start by submitting a “registration request” from their garden's physical board, the Raspberry Pi. To do so, they will select “Registration” and enter the username and password they registered their account with. Then the user would be able to select “Register Garden” from their online account, and be presented with a list of all “unregistered” gardens that have submitted registration requests with their login info. The user will then be able to select which garden(s) they wish to complete registration for. Upon doing so, the garden will then fully be registered and the user can access the information about that garden.
+_Story:_ The user shall be able to register a garden with their user account. They will be able to send a "Registration Request" from the garden control module aka the Raspberry pi, to the server. They will then be able to login to their account and confirm registration.
 
-_Dev Notes:_ The User started by sending a registration request from the raspberry pi to the server. The server will verify the username and password, after SQL scrubbing is complete via JSoup, and the password salted and hashed. Upon verification,  The Host Name and Port Number will be pulled from the Request. An UUID will be generated and all information about the garden will be saved. The information saved will be:
-Username: (String)
-UUID: (String)
-Host Name: (String)
-Port Number: (int)
-Registered: False
-“False” in the registered field denotes that the garden has not been registered yet. When the user requests the list of unregistered gardens, only the gardens saved with their username and false in the Registered field will be presented. When the user confirms the registration for the desired garden, the Database is updated to reflect a “True” in the related Registered Field. Then the server will also send the UUID generated to the Raspberry Pi via the Host Name and Port Number. The Raspberry Pi should save the UUID number, and send it with every subsequent request under the “id” field of a json object. This UUID tells the server where to properly save the data to. On the occasion of an invalid UUID the server will throw an IllegalStateException with the message “Invalid Garden Id”.
+_Dev Notes:_ The user will submit their username to the server using the raspberry pi. The the Pi will return a "registration id", which
+the user will then need to save, and use for registration confirmation. To confirm registration, the user must login and enter the 
+registration id they were given under the registration tab. The registration request will only stay active for 5 minutes, after that it is dropped from the server, and the user will have to try again.
+To implement this, When the user submits their user name, the server will complete the following steps:  
+* 1. Generate a UUID for the gardenId  
+* 2. Store the Registration Request using the registration id, username, and gardenId  
+* 3. Pull the connection information from the request, eg the host name and port number  
+* 4. Store the connection information using the gardenId, username, host name, and port number  
+* 5. Start a 5 minute timer  
+* 6. After 5 minutes, drop the registration request and the corresponding garden connection information iff the registration request has not already been dropped.  
 
-
+The user then confirms registration by entering in the registration id. The upon receiving the registration id, the server will then verify the request belongs to the logged in user. Then the server will pull the registration request, and add the gardenId field from it. The server then adds this gardenId to the User's account under registeredGardens. Once this is complete the server then drops the registration request from the server. Doing so will prevent the previous process from dropping the connection information. 
+The registration request body will be in json format as follows:
+```json
+{  
+ "piId":"csd8-ski9-aala-00a9",  
+ "username":"someUsername"  
+}  
+```
+The registration confirmation request body will also be in json format as follows:
+```json
+{  
+ "piId":"csd8-ski9-aala-00a9"  
+}  
+```
+NOTE: Upon user login, a session is begun on the server and that users information is stored until the session ends, there is no need to re-submit the username.
 ### Garden Data:
 
 _Story:_ The garden shall be able to send the data gathered by the sensor suite at a given time interval. The user will then be able to access this data. This data contains:
