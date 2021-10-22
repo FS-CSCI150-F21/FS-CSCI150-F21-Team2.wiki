@@ -135,7 +135,8 @@ The request will be an  HTTP Post Request, with a body in the json format as fol
  "temperature": 24.0,
  "waterflow": 66.3,
  "wateractive": false
-```} 
+}
+``` 
 
 The Respective Database Table should look like:
 |UUID|Timestamp|humidity|soilmoisture|temperature|waterflow|wateractive|
