@@ -118,15 +118,26 @@ _Story:_ The garden shall be able to send the data gathered by the sensor suite 
 * Water Status (Is the water on or off)
 
 
-_Dev Notes:_ The Raspberry Pi will send data at regular intervals via a Post Request. The REQUIRED data from each request is: The UUID, and a Timestamp. All other fields may be left blank. Other fields that can be included are:
-phbalance (double)
+_Dev Notes:_ The Raspberry Pi will send data at regular intervals via a Post Request. The REQUIRED data from each request is: The UUID, and a Timestamp. Note the timestamp my be submitted as a long data type, and will be converted by the server into a DateTime format before storing. All other fields may be left blank. Other fields that can be included are:
+humidity(double)
 soilmoisture (double)
 temperature (double)
 waterflow (double)
 wateractive (boolean)
 
+The request will be an  HTTP Post Request, with a body in the json format as follows:
+{  
+ "gardenId":"csd8-ski9-aala-00a9", 
+ "timestamp": "1321543218513153" 
+ "humidity":1.1,
+ "soilmoisture": 5.0,
+ "temperature": 24.0,
+ "waterflow": 66.3,
+ "wateractive": false
+} 
+
 The Respective Database Table should look like:
-|UUID|Timestamp|phbalance|soilmoisture|temperature|waterflow|wateractive|
+|UUID|Timestamp|humidity|soilmoisture|temperature|waterflow|wateractive|
 |:----:|:---------:|:---------:|:------------:|:-----------:|:---------:|:---------:|
 |dasd-asda-1d1d-asc1|"2021-10-16T06:05:22+00:00"|7.0|10.2|64|15|false|
   
