@@ -126,6 +126,7 @@ waterflow (double)
 wateractive (boolean)
 
 The request will be an  HTTP Post Request, with a body in the json format as follows:
+```json
 {  
  "gardenId":"csd8-ski9-aala-00a9", 
  "timestamp": "1321543218513153" 
@@ -134,7 +135,7 @@ The request will be an  HTTP Post Request, with a body in the json format as fol
  "temperature": 24.0,
  "waterflow": 66.3,
  "wateractive": false
-} 
+```} 
 
 The Respective Database Table should look like:
 |UUID|Timestamp|humidity|soilmoisture|temperature|waterflow|wateractive|
