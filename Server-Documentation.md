@@ -141,7 +141,7 @@ The request will be an  HTTP Post Request, with a body in the json format as fol
 The Respective Database Table should look like:
 |UUID|Timestamp|humidity|soilmoisture|temperature|waterflow|wateractive|
 |:----:|:---------:|:---------:|:------------:|:-----------:|:---------:|:---------:|
-|dasd-asda-1d1d-asc1|"2021-10-16T06:05:22+00:00"|7.0|10.2|64|15|false|
+|"cb6061dc-6d01-436b-b5aa-09d1a758c8cb"|"2540-01-07 07:09:47.878000"|7.0|10.2|64|15|0|
   
   
 
