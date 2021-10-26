@@ -161,12 +161,12 @@ The username field will contain a String or VarChar value that represents the un
 
 
 **sensor_data**
-garden_id | timestamp | water_flow | ph_balance | soil_moisture | temperature | water_active 
+garden_id | timestamp | water_flow | humidity | soil_moisture | temperature | water_active 
 ---|---|---|---|---|--- | ---
-1 | 010520211500 | 0 | 7 | 15 | 95 | false
-1 | 010520211530 | 10 | 7 | 16 | 92 | true
-3 | 010520211530 | 0 | 7 | 13 | 92 | false
-2 | 010520211500 | 10 | 7 | 14 | 94 | false
+1 | 010520211500 | 0 | 34 | 15 | 95 | false
+1 | 010520211530 | 10 | 35 | 16 | 92 | true
+3 | 010520211530 | 0 | 30 | 13 | 92 | false
+2 | 010520211500 | 10 | 37 | 14 | 94 | false
   
 The sensor_data table is the cornerstone of the database. This table stores all the data that is read from the physical sensor suite. The primary key for this table is the garden_id, which stated above is a UUID type. However, due to the feature to search a time range for data, a composite key consisting of the primary key and timestamp will be used to identify entries. The timestamp will be a SQL TIMESTAMP value, which will denote the time the readings were taken. The water_flow field will store a DOUBLE that denotes the amount of water that is used per unit of time e.g. liters per second. The ph_balance will store an INT that denotes the acidity of the soil, using the standard pH scale. The soil moisture field will be a DOUBLE type that will reflect how wet or dry the soil is. The temperature field will also be a DOUBLE type that denotes the local ambient temperature of the garden in Celsius. Lastly the water_active field will be a BOOLEAN type that denotes whether the water is on or off at the time of the reading.  
   
