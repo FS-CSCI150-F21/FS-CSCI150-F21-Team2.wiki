@@ -195,7 +195,7 @@ These foreign key relations allow users to have multiple gardens registered to t
 
 ## 4. **Non-Functional Requirements**
    ### 4.1 Performance Requirements
-        
+The main performance goals concern the response time when communicating between subsystems. Firstly, there is the communication stemming from the user interacting with the web page. The response time for any user request should not exceed 1 minute. These user requests include requests to display data, to take a data snapshot, to modify user attributes, and to add a new garden. In order to achieve this each connection between subsystems will need to meet performance goals. The response time for the server contacting the sensor suite through the raspberry pi should not exceed 30 seconds. Any query or push to the database from the server should not take longer than 10 seconds. Secondly, the entire system should not be unavailable for extended periods. Specifically, any portion of the online system should not be inaccessible for longer than 1 consecutive hour, and total downtime should not exceed 20 hours in any calendar month.
    ### 4.2 Safety and Security Requirements
 
    ### 4.3 Software Quality Attributes 
