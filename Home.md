@@ -1,5 +1,14 @@
 # **Smrt Grdyn | Garden Management System**
 
+## Group Members 
+| Team Member | Role |
+---|---
+| Ryan Anderson | Team Lead, Back-end |
+| Jose Torres | Embedded Systems |
+| Noah Anderson | Database Schema Engineer, Back-end |
+| Clay Frietas | Front-end |
+| Jacob Whitlow | AI/ML, Embedded Systems |
+
 ## 1. **Introduction**
  Smrt Grdyn is a Personal Gardening Management System that allows users to remotely track the status of their garden. 
 
