@@ -6,7 +6,7 @@
 | Ryan Anderson | Team Lead, Back-end |
 | Jose Torres | Embedded Systems |
 | Noah Anderson | Database Schema Engineer, Back-end |
-| Clay Frietas | Front-end |
+| Clay Freitas| Front-end |
 | Jacob Whitlow | AI/ML, Embedded Systems |
 
 ## 1. **Introduction**
