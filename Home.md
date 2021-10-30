@@ -19,9 +19,7 @@
   Smrt Grdyn is designed to help Users monitor the status of their garden at any time from anywhere, and manage their water usage. Many places have a limited amount of water they can receive and use, this system was designed with that in mind. Agriculture is a huge part of Central Californian culture, and many people have, and tend to their own gardens. This system seeks to aid users with management of their gardens, by not only providing them with crucial information, but also to efficiently manage their water usage. 
 
    ### 1.3 **Overview**
-   The rest of this document will contain apt descriptions of the key features of the product as well as the requirements that went into designing the system. In the following sections, a mix of technical and non-technical explanations and descriptions of the product, and its various components will be provided. This document is to serve as a reference to the developers of the product as well as a general reference document to the client or user of the product. 
-
-For developers of this product, it is recommended to start with Section 2.3 to achieve a base understanding of the product as a whole, and continue on to section 3 which contains more technical descriptions of the various components. Users or Clients that which to deepen their understanding of how to use and understand this product are encouraged to read section 2.2 "Users". For those willing to challenge themselves to understand the product as a whole they are also encouraged to read section 2.3 "Design and Implementation Constraints".
+    This document will serve as a guide for Clients (Professor)  and Developers (the squad) in understanding what this product offers to users. It will discern all of the separate but interrelated functionalities, and provide a roadmap for developers to follow while building and/or maintaining the system.
 
 ## 2. **Description**
 
