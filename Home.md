@@ -148,7 +148,7 @@ The database uses five SQL tables to store data collected from the various hardw
 
 **user_information**
 username | salt | hashed_password | default garden
----|---|---
+---|---|---|---
 gardenUser1 | dfv08fv0a8jfvja | 1234 | 1
 GreenFinger123 | ausdgap89g0as | 1111 | 2
   
@@ -157,7 +157,7 @@ This table contains the Unique username, generated salt, hashed password, and de
 
 **connection_information**
 username | garden_id | host | port | garden_name
---- | --- | --- | ---
+--- | --- | --- | --- | ---
 gardenUser1 | 1 | 127.3.14.4 | 69 | my garden
 gardenUser1 | 3 | 10.1.1.197 | 44 | tomatoes
 GreenFinger123 | 2 | 168.12.1.22 | 80 | my garden
