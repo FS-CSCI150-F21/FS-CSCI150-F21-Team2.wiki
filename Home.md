@@ -1,223 +1,431 @@
-# **Smrt Grdyn | Garden Management System**
+# Smrt Grdyn | Garden Management System
 
 ## Group Members 
 | Team Member | Role |
 ---|---
-| Ryan Anderson | Team Lead, Back-end |
+| Ryan Anderson | Team Lead, Back-end, Front-end |
 | Jose Torres | Embedded Systems |
 | Noah Anderson | Database Schema Engineer, Back-end |
 | Clay Freitas| Front-end |
 | Jacob Whitlow | AI/ML, Embedded Systems |
 
+
 ## 1. **Introduction**
- Smrt Grdyn is a Personal Gardening Management System that allows users to remotely track the status of their garden. 
+ Smrt Grdyn is a product that allows a user to remotely track and tend to their gardens health.
 
 ### 1.1 **Purpose**
-  The purpose of this document is to provide a clear description of this system and its components. It will address the physical and logical components of the system, and their respective constraints. This is intended to give User’s of the system a more in depth understanding of the product, and to provide developers a reference to the systems general structure.
+>The purpose of this document is to document the required functionalities for the Smrt Grdyn Project. This document is for the 0.9 version of the product. This document covers the main functionalities of the system as a whole, as well as some technical design aspects.
 
-   ### 1.2 **Scope**
-  Smrt Grdyn is designed to help Users monitor the status of their garden at any time from anywhere, and manage their water usage. Many places have a limited amount of water they can receive and use, this system was designed with that in mind. Agriculture is a huge part of Central Californian culture, and many people have, and tend to their own gardens. This system seeks to aid users with management of their gardens, by not only providing them with crucial information, but also to efficiently manage their water usage. 
+### 1.2  **Product Scope**
+>The goal of this system is to allow users to be more informed about the health of their garden. By way of a sensor suite, this system provides users with a set of data points that contain information about the health and status of their garden. These will be explored more in detail in later sections. Smrt Grdyn also provides the user with some security and maintenance features, in the way of animal detection and automatic watering. These will also be explained in more detail in later sections.
 
-   ### 1.3 **Overview**
-  This document will serve as a guide for Clients (Professor) and Developers (the squad) in understanding what this product offers to users. It will discern all of the separate but interrelated functionalities, and provide a roadmap for developers to follow while building and/or maintaining the system.
+### 1.3  **Intended Audience and Document Overview**
+>This document will serve as a guide for Clients (Professor)  and Developers (the squad) in understanding what this product offers to users. It will discern all of the separate but interrelated functionalities, and provide a roadmap for developers to follow while building and\\or maintaining the system.
 
-## 2. **Description**
+### 1.4    **Definitions, Acronyms and Abbreviations**
+>**Animal Detection System:** This will refer to the Camera Sensor, tensorflow, and Speaker that is included with the physical devices that are installed at a physical garden.  
+>  
+>**Garden**: The term Garden will be used to refer to the sensor suite and raspberry pi that are installed at a physical garden, unless specified >otherwise.
+>  
+>**Sensor Suite**: This term will generally refer to  the Water Flow Meter, Humidity Sensor, Soil Moisture Sensor, Temperature Sensor, Water Control Solenoid, and Raspberry Pi. There is a camera sensor included with all the other sensors, “Sensor Suite” will not be referring to this unless otherwise specified.  
 
-   ### 2.1 Product Components
-   * **Hardware Components**
+## 2 **Overall Description**
 
-This project uses an Embedded Linux-enabled board with built-in wifi and Bluetooth. This will serve as the brains of the operation to interface with sensors to collect data. The board of choice is powerful for its price but can be limited in its own capacity. One of these limitations is the lack of an on-board ADC (analog to digital converter). Some of the sensors will require an Analog Input on the board like the water flow meter. To accomplish this, an additional ADC IC Chip like the ADS1115 will be used by connecting it to the I2C bus on the board. The I2C bus can also be used to expand the digital IO of the board. Depending on how many sensors are integrated with the system, it might be a requirement.
-
-Here is a list of components:
-
-      * RASPBERRY PI ZERO W BCM2835
-      * 5MP RASPBERRY PI CAMERA
-      * PLASTIC WATER SOLENOID VALVE 
-      * TRANSISTOR NPN DARL 60V 5A TO-220
-      * DIODE GEN PURP 50V 1A DO41
-      * WATER FLOW SENSOR YF-B3
-      * IC ADC 10BIT SAR 16SOIC
-      * DIODE GEN PURP 50V 1A DO41
-      * Blank Distribution Tubing Watering Drip Kit
-      * MCP23017 I2C 16 IO Expander
-      * DS18B20 Temperature Sensor
-      * Capacitive Soil Moisture Sensor Module
-
-   ### 2.2 Users
-The users envisioned for this project will be people who have a smaller garden in their backyard who want to take care of and have that garden but may not have the time to or the ability to dedicate time to the garden's maintenance, such as watering.
-   ### 2.3 Design and Implementation Constraints
-
-#### Software Limitations
-
-   * Due to the low-power nature of the Raspberry Pi, the software will have to be designed to work efficiently and not take up too many resources. Certain features that use image processing, such as animal detection and weed detection, are going to use much more processing power than more basic features such as automatic watering and sensor conditions monitoring. This means that real-time monitoring of the garden must be done on small portions of the video feed instead of the entire video feed to ensure there are ample resources for other features to run.
-
-#### Hardware Limitations
-
-   * The Raspberry Pi Zero W does not have a built-in Analog to Digital Converters (ADC). This means that an additional IC Chip will be required to be integrated into the system through the I2C bus. The Raspberry Pi also is limited with the I2C bus, so it requires an additional setup step to enable I2C on the Raspberry Pi. The sensors that depend on an analog input at the controller are a temperature sensor, soil moisture sensor, and flow meter sensor. 
-   * The controller also only has a limited amount of Digital Inputs/Outputs. Depending on the required Digital Inputs and Outputs required, an additional IO expander will have to be added to the I2C bus.
-
-With these limitations, the scalability of a single controller is limited in size.
-
-
-#### Other Limitations
-
-* Since the entirety of this project revolves around being able to interact with the Raspberry Pi over the internet, the garden must have access to the internet to be remotely controlled. This imposes a limitation on the location of the device as it must have access through the internet by way of the wireless access point or 4G LTE connectivity.
-
-
-### 2.4 Assumptions and Dependencies
-
-   * The sensors and hardware we intend to use won't change
-   * Hardware works well with out system
-   * The garden being used will be small
-   * Garden environment wont cause hardware damage
-   * Front end will rely on database for user interface display
-   * Wifi will be available
-   * Database relies on the hardware for information
-   * Hardware works well with out system
-   * All of our separate hardware components will work properly
-
-## 3. Requirements
-
-   ### 3.1 User Interface
-The user interface will consist of an existing login page with a simple username and password layout. Following the users login they will be presented with a page showing the most recent information received from the databases sorted into the categories of water usage, humidity and temperature all separated into graphs that will display the data for the day as it progresses. An additional tab will be available to display a history of up to a few months for each category.
-   ### 3.2 Physical Devices for Monitoring
-
-An embedded Linux system (Raspberry Pi Zero W) will be used to control several IO (inputs and outputs) of the system to either collect data using sensors for our database or control the water valve for watering. The following is a list of the sensor suite used for the project:
-
-   * Temperature Sensor
-
-This specific sensor uses a one-wire data transmission model which the Raspberry Pi supports. Once the Raspberry Pi collects the temperature information, it will serve it up to the database on the server. This information should be gathered in a preset, but modifiable period. If the user would like to see this information, a new request to the physical system should be made to collect the most recent information (for all data). 
-
-Note: A temperature sensor is being used over pulling the weather information from the internet because the temperature sensor will be more accurate for the location of the garden.
-
-   * Capacitive Soil Moisture Sensor
-
-A capacitive soil moisture sensor was chosen over a resistive one for this project because it is a lot more durable. A resistive sensor measures the resistance between two exposed probes which allows for corrosion and oxidation. A capacitive sensor, on the other hand, measures the change in capacitance, meaning it depends on a dielectric material in between two conducting plates. Those two plates can be thought of as a protective layer for the material inside. 
-
-This information is collected through an analog input on the Raspberry Pi's added ADC which is then translated by the Raspberry Pi using a specific library for proper data collection. Delivery of the data should be treated similarly to that of the temperature sensor.
-
-   * Water Flow Meter
-
-This is a hall-effect sensor and is another analog device that will send information about how fast the water is going through the water lines. For this application, we are checking the speed and making sure it is under some threshold. If the water flow is too fast, it is likely because a sprinkler head is broken or there is a broken water line. Data will be collected in a similar manner as the soil moisture sensor.
-
-This system should be able to display as close as possible to real-time water flow when requested by the user at the front end.
-
-
-
-   ### 3.3 Notifications
-3.3 Notifications
-
-There are various issues the user gets notified about. Notifications of this version will appear on the User Interface after the user logs in. Future plans include push notifications to the Users mobile device as well. 
-Notifications Include:
-
-    Water being turned On/Off
-    Possible Water Leak Detected
-    Small Mammal Intrusion Detection
-    Weed Detection Notifications
-
-Water Turned On/Off
-
-This system is designed to determine when the garden needs to be watered, and will turn the water on or off depending on need. The need is to be determined by the Soil Moisture detection values. The User only receives this notification when the Solenoid controlling the water value is turned On or Off.
-
-Water Leak
-
-The notification for this issue is sent out if a number of conditions exist. Under ideal conditions, the data from the water flow sensor is consistent and unchanging, unless the water is turned On/Off. If the Solenoid is turned off, and it is detected that the flow of water has not stopped, or has reached the minimum value can indicate a leak somewhere in the water lines. Alternatively, if the soil moisture is detected to be rising while the water is off, this could also be an indication of a leak. For this case, it will also use a weather service API to determine whether it is currently raining or not.
-
-Small Mammal Intrusion/Weed Detection
-
-Using openCV on the raspberry pi controller, this system is able to detect potential weed growth, and small mammals such as rabbits and squirrels. For weeds, this is determined by openCV processing images and detecting change in “unauthorized” areas. An “Authorized area” denotes  a section of the garden that plants are expected to grow, and any detected slow changes over time are acceptable. Growth outside of the areas may be due to weeds, spread seeds, or a number of other factors which will result in a notification sent to the user. Small mammal detection works in a similar fashion, but the change in images detected will exceed a determined threshold. Since plants grow slowly, this “excessive” change would indicate a foreign body, and this too will result in a notification sent to the user.
-
-All notifications are sent to the user via their “portal” or homepage when they log in, future plans include push notifications to the users mobile device.
-
-   ### 3.4 Automatic Watering
-
-A solenoid valve will be used to open and close a way for water to travel through the water lines. To add some safeguards to the system, the water flow meters will be used in series with the solenoid valves. If the flow meters are detecting the flow of water in the lines but the solenoid valve is registering as off or closed, then something must be wrong in the system. This could mean a break in the waterline, a bad solenoid, or a reverse in polarity for the valves. If this is the case, a notification should be sent out to the user admin(s) requesting them to fix the issue as soon as possible.
+### 2.1  **Product Overview**
+>Smrt Grdyn is a multi-functional garden monitoring system, designed for use with 100 - 300 sqft gardens. The main functionalities of this product >include: Garden Health Monitoring, Garden Security Monitoring, Automatic Watering. Each of these will be defined in detail later on. This product can be split into 3 portions, the Client, Server, and Sensor Suite. All the data gathering is done by the physical sensors laid out in the garden, and are then relayed to the Client(user)  via the server. The sensor suite will be described in detail later on. 
+  
+![System Overview](https://i.postimg.cc/Nj5MTxk2/overview.png)
+  
+### 2.2    Product Functionality
+> **Functional Requirements:**  
+>
+> * **FR1: User Registration**
+>     * Description: Allow a user to register an account with Smrt Grdyn
+>     * Dependency: FR3
+> * **FR2: User Login**
+>     * Description: Allow a user to login with their registered account
+>     * Dependency: FR1, FR3
+> * **FR3: Store User Account Information**
+>     * Description: Provide a method to persist user account information used for login 
+>     * Dependency: Database
+> * **FR4: Garden Registration**
+>     * Description: Allow a user to register a garden(s) with their account. 
+>     * Dependency: FR1, FR15 
+> * **FR5: Store Garden Information**
+>     * Description: Store the connection information for registered gardens
+>     * Dependency: FR15
+> * **FR6: Measure Garden Health**
+>     * Description: The sensors will take physical measurements, and translate those measurements into readable data.
+>     * Dependency: Physical Sensors
+> * **FR7: Store Garden Health Information**
+>     * Description: The Garden Health Information will be saved with persistent storage for access later
+>     * Dependency: FR15
+> * **FR8: Viewable Garden Health Information**
+>     * Description: Provide the Client with all the Garden Health information recorded by the sensor suite
+>     * Dependency: FR 7
+> * **FR9: Image Capture Upon Animal Detection**
+>     * Description: A camera will be included with the sensor suite, it will be able to capture images when an animal is detected inside the garden
+>     * Dependency: FR11
+> * **FR10: Store Garden Images**
+>     * Description: The images captured by camera included with the sensor suite will be able to be saved in persistent storage, for later access.
+>     * Dependency: FR9
+> * **FR11: Viewable Stored Images**
+>     * Description: Allow the user to view any captured images taken by the animal detection system.
+>     * Dependency: FR10
+> * **FR12: Animal Detection**
+>     * Description: The system will be able to detect when an animal crosses the garden border and enters into the garden.
+>     * Dependency: Camera Sensor, Tensorflow
+> * **FR13: Automatic Watering**
+>     * Description: Using data from the sensors, determine when the water should be on or off to promote best garden health
+>     * Dependency: FR6
+> * **FR14: User Controlled Watering**
+>     * Description: Allow the user to remotely turn the water on or off, effectively overriding the automatic watering
+>     * Dependency: FR15
+> * **FR15: Garden to Server Communication**
+>     * Description: Allow the Garden to send information to the server
+>     * Dependency: Server Being Up
+> * **FR16: Server To Garden Communication**
+>     * Description: Allow the server to send certain control signals to the physical garden sensor suite.
+>     * Dependency: FR5
+> * **FR17: Notification upon animal detection**
+>     * Description:  Upon animal detection, a notification will be sent to the user.
+>     * Dependency: FR12, FR15
+> * **FR18: Notification upon possible water leak**
+>     * Description: Upon detection of a possible water leak, a notification will be sent to the user.
+>     * Dependency: FR19
+> * **FR19: Detect Water Leak**
+>     * Description: Using the Garden Health information submitted to the server, determine if the soil moisture level is rising while the water is turned off
+>     * Dependency: FR5, FR6, FR15
+> * **FR20: Multiple Gardens**
+>     * Description: User will be able to have One or More gardens connected to their user account
+>     * Dependency: FR4
+> * **FR21: Setting Default Garden**
+>     * Description: User will be able to set which of their Registered Garden’s data they wish to see upon login.
+>     * Dependency: FR4, FR21
 
 
+### 2.3    **Design and Implementation Constraints**
+>For all Diagrams, including Class, System and Use Case, the standard Unified Modeling Language will be used. The User Interface will be a web page built on HTML CSS and Javascript. The “back-end” will be built on an Apache Tomcat server using the Spring Boot framework and the Java programming language. Due to low budget, the server will be locally hosted on a developers computer. Access to the server will be made via a static ip address and port number. For security purposes, all passwords will be salted and hashed using methods found in the Spring Security Framework. As user accounts are created using Username instead of emails, unique usernames are required. The server will send information to a physical raspberry pi board, due to lack of experience with connectivity, the raspberry pi must be reachable via a static ip and port number. 
+>   
+>The garden sensor suite will be connected to a central raspberry pi, per garden. To send and receive the appropriate data, the raspberry pi must be connected to the internet. Due to the raspberry pi only allowing low power levels for operation, all software on board must make efficient use of resources. Certain features, eg Animal Detection, will use a higher percentage of resources, thus other functions will have to be designed with this constraint in mind.  
+>  
+>The raspberry pi has a limited number of Input and Output connections, thus scaling use for a larger garden is currently prohibited.
 
-   ### 3.5 Animal Detection
 
-A camera will be used in combination with computer vision technologies such as OpenCV to recognize any animals that are present in the garden. If an animal is detected in the garden then the user will get an optional push notification alerting them of such, along with a picture of the detected animal. This will allow the user to protect their garden from local wildlife that may eat their plants. An automated system will also be available which makes noise when an animal is detected in an attempt to scare them off.
+### 2.4    **Assumptions and Dependencies**  
+  
+> * The Sensors and Raspberry Pi will remain constant parts of the system
+> * The Raspberry Pi will be internet connected
+> * Garden will experience mostly fair weather
+> * Spring Security Dependency won’t change salting and hashing algorithm
+> * User allows Static IP and Port Forwarding for connection to Pi
+> * Garden will be between 100 and 300 sqft
+> * Each sensor works independently.
+> * Database Server maintains 99% uptime or more
 
-   ### 3.6 Weed Detection
+## 3 **Specific Requirements**  
+> In general, there are 3 Components to this system, a general overview of the data flow is show below  
+>  
+![System dataflow](https://i.postimg.cc/XN5LPgpz/smrt-grdyn-server-dataflow-drawio.png)
 
-A camera will be used in combination with computer vision technologies such as OpenCV to recognize any weeds that are growing in the garden. This weed detection will be able to distinguish between the desired plants and weeds in the garden and alert the user of any suspected weeds.
+### 3.1    **External Interface Requirements**
 
-   ### 3.7 Database
-The database uses five SQL tables to store data collected from the various hardware sensors as well as user data. These tables are titled as follows: user_information, connection_information, sensor_data, garden_images, and registration_request. These are illustrated below.
+### 3.1.1    **User Interfaces**
+> * **Login/Registration**   
+>  
+![Registration/LoginPage](https://i.postimg.cc/Rhngvt8n/registration-Wirefram.png)
+
+> * **Dashboard**  
+>  
+![Dashboard](https://i.postimg.cc/bJ56Xg6h/dashboard-Wireframe.png)  
+![Drop Down Wireframes](https://i.postimg.cc/hjvC361s/dropdown-Wireframe.png)  
+   
+> * **Garden Registration**  
+>  
+![Garden Registration](https://i.postimg.cc/zfJ2TVL9/add-Garden-Wireframe.png)  
+![Second Garden Registration](https://i.postimg.cc/nL0R2pBM/add-Garden-Wireframe2.png)
+  
+> * **Notifications**  
+>  
+![Notifications](https://i.postimg.cc/g2yBwv0V/notificationwirefram.png)
+
+### 3.1.2 **Hardware Interfaces**
+
+**3.1.2.1 Sensors**
+> An embedded Linux system (Raspberry Pi Zero W) will be used to control several IO (inputs and outputs) of the system to either collect data using sensors for our database or control the water valve for watering. The following is a list of the sensor suite used for the project:  
+>
+> * Camera: 5MP RASPBERRY PI CAMERA
+> * Captured Images are JPG images
+> * Water Control Valve: PLASTIC WATER SOLENOID VALVE
+> * Signals are On/Off
+> * Water Flow Sensor: WATER FLOW SENSOR YF-B3
+> * Measure Flow in Liters/Second
+> * This is a hall-effect sensor and is another analog device that will send information about how fast the water is going through the water lines.
+> * Temperature Sensor: DS18B20 Temperature Sensor
+> * Measures ambient temperature in Celsius
+> * This specific sensor uses a one-wire data transmission model which the Raspberry Pi supports.
+> * Soil Moisture Sensor: Capacitive Soil Moisture Sensor Module
+> * Measure Soil Moisture in “bars”, one bar is equal in strength to the pressure of one atmosphere
+> * A capacitive sensor, on the other hand, measures the change in capacitance, meaning it depends on a dielectric material in between two conducting plates
+
+
+**3.1.2.2 Raspberry Pi**
+>The main control point of the Physical Components is a Raspberry Pi. All the sensors will feed data to the Pi, and the Pi in turn sends that data to the server.  
+>Raspberry Pi Model: PI ZERO W BCM2835
+
+**3.1.2.3 Sensors and Raspberry Pi Connectivity**
+> All Sensors in the physical sensor suite will be transmitting data to the Raspberry Pi. The Raspberry Pi in turn will take readings of the sensors in given time intervals.
+> Some of the sensors will require an Analog Input on the board like the water flow meter. To accomplish this, an additional ADC IC Chip like the ADS1115 will be used by connecting it to the I2C bus on the board. The I2C bus can also be used to expand the digital IO of the board.  
+
+**3.1.2.4 User Input to Raspberry Pi**  
+
+**3.1.2.5 Raspberry Pi and Server Connectivity**
+> The raspberry pi is required to be connected to the internet. When required, the Raspberry Pi will submit HTTP Requests to the Server. For the Reverse Connection, the Raspberry Pi will be required to be connected via a Static IP address and Reserved Port. 
+
+
+### 3.1.3    **Software Interfaces**
+
+**3.1.3.1 Raspberry Pi**  
+
+**3.1.3.2 Server**  
+> The server is set up as a RESTful API. This means that it can accommodate: PUT, POST, GET, and DELETE functions.  
+> Below is the official API Documentation for the Smrt Grdyn Server  
+>  
+> ![API Doc](https://i.postimg.cc/NGKtyfrN/api1.png)  
+> ![API Doc](https://i.postimg.cc/3NsnNZDH/api2.png)  
+> ![API Doc](https://i.postimg.cc/wxXVQDJ3/api3.png)  
+  
+**3.1.3.3 Server and Raspberry Pi Connectivity**  
+>All communications from the Pi will be sent over HTTP Post Requests. The endpoints that the Raspberry Pi will send information to include:
+>    1. api/v1/garden_registration/pi  
+>    2. api/v1/garden_data_collection/save  
+>    3. api/v1/notifications     (POST)  
+>    4. api/v1/garden_images     (POST)  
+>  
+> End point 1 is used during garden registration. Sending a post request to this endpoint "Opens" a garden registration request, and  
+>needs the User's username, and a 6 element registration code labeled "piId"  
+>
+> End point 2 is used for saving the recorded garden data, this includes such things as the recorded temperature, humidity, soil moisture, water flow,  
+> whether the water is on or off, and the time and date of the recording. The Registered Garden ID is also sent with this information to denote which 
+garden the information came from.  
+>  
+>  The other 2 end points are used during notification generation. Data send to the endpoint 3 include the notification type, message, garden id, and
+time it was generated. If the notification was "animal", typically, the Raspberry Pi would send the corresponding image to end point 4, including
+with it the garden Id, and time submitted with the notification.
+ 
+
+**3.1.3.4 Client and Server Connectivity**  
+> The Client Software, i.e. Front-End, UI, connects to the Server via POST and GET requests outlined below:
+>    * api/v1/user_session/login  
+>    * api/v1/user_session/logout  
+>    * api/v1/user_registration  
+>    * api/v1/user_session/get_gardens  
+>    * api/v1/user_session/default_garden  
+>    * api/v1/user_session/setDefault  
+>    * api/v1/user_session/get_gardens  
+>    * api/v1/garden_data_collection/latest  
+>    * api/v1/garden_data_collection/range  
+>    * api/v1/garden_registration/user  
+>    * api/v1/notifications    (GET)  
+>    * api/v1/garden_images    (GET)  
+>    * api/v1/connection       (GET)  
+>  
+> Reference the above API documentation to understand what each of these do.
+
+### 3.2 **Functional Requirements**
+
+**3.2.1 FR1: User Registration**
+>The user shall be able to register an account using the website. When the user arrives at the landing page of the website, they shall be greeted with a “Login/Register” form. The user will be able to select “Register” and be presented with the appropriate form. To register an account, the user will submit a Unique Username and A password containing at least 8 characters. The password will contain at least 1 uppercase, 1 lowercase, and 1 special character. If the Username meets the requirements of being unique, and the password contains the above, then their account will be registered, and they will be logged in.  
+  
+**3.2.2 FR2: User Login**
+>Once a User has registered an account, they will be able to log in with the same Username and Password they have registered their account with. There is currently no way to change the user’s password, future versions may contain this feature. Once logged in, they will be directed to the dashboard page. Invalid information will result in an Error message displaying, informing the user that the information they entered is incorrect.  
+  
+**3.2.3 FR3: Store User Account Information**
+>When a User successfully registers their account, or when they add a garden to their account, the server will save this information in persistent storage.   
+  
+**3.2.4 FR4: Garden Registration**
+>A user will be able to Register a Garden (Physical Sensor Suite) with their account. To do so, the User will enter their Username at the Raspberry Pi installed at their physical garden. The Raspberry Pi will then generate a “Registration Id”. Then the Pi will send a Registration request to the server containing both the Username and “Registration Id”. Upon successful transmission, the User will be presented with the “Registration Id” created by the PI. The user will then save this ID. The user will then log in, and find the “Add Garden” page where they will be presented with an input box that asks for the Registration ID. The user will enter the Registration ID, and click submit. The server will receive this information and complete the Logical registration. The user is then prompted to enter a User Friendly name for their new garden. The User will enter their desired name, and this completes the Total registration process.  
+  
+**3.2.5 FR5: Store Garden Information**  
+>The Garden Information refers to the Unique Garden ID, Host Name, Port Number, Registered User, and Garden Name that are associated with a Physical Sensor Suite (Garden). This information will be able to be persistently stored by the Server.  
+  
+**3.2.6 FR6: Measure Garden Health**
+>In this context, Garden Health refers to the values measured by the Physical Sensor Suite. These values include: Soil Moisture, Humidity Surrounding the Garden, Ambient Temperature of the Air, Amount of Water flowing to the Soil, and a Status Indicator that is used to tell if the Water is On or Off. The physical sensor suite will be responsible for measuring all of these values.  
+  
+**3.2.7 FR7: Store Garden Health Information**  
+>All values measured from FR6 will be able to be persistently stored through the server for later access.    
+  
+**3.2.8 FR8: Viewable Garden Health Information**  
+>The User will be able to login and see the most recent data measured from the Physical Sensor Suite of their selected garden. They will also be able to view a range of past data presented in the form of a graph. The user will also be able to specify a specific range of data they would like to view, this will also be presented in a graph. Future plans include viewing a specific data point determined by the timestamp.  
+  
+**3.2.9 FR9: Image Capture Upon Animal Detection**
+>The Camera sensor included with the Physical Components shall be able to capture an image when an animal is detected inside the garden boundary. It must not take a blank or black capture, but be an image that clearly depicts the contents.  
+  
+**3.2.10 FR10: Store Garden Images**
+>All images captured by the Camera Sensor will be able to be persistently stored on the server for later use.  
+  
+**3.2.11 FR11: Viewable Stored Images**
+>The captured images from FR10 will be able to be retrieved from the server and displayed for the user upon request. These photos will be accompanied by the “notification” they originated from.  
+  
+**3.2.12 FR12: Animal Detection**
+>The Animal detection system will be able to visually detect when an animal has crossed the garden threshold. Upon detection, the system should capture and save an image to the server. Then a notification will be sent to the user. Future plans of this feature include the ability for the user to manually turn animal detection off when they enter their own garden.  
+  
+**3.2.13 FR13: Automatic Watering**
+>A solenoid valve will be used to open and close a way for water to travel through the water lines. To add some safeguards to the system, the water flow meters will be used in series with the solenoid valves.   
+   
+**3.2.14 FR14: User Controlled Watering**
+>When the User does not want the Water to be controlled by the system, they will have the option to turn it off. This will be done through the user’s account on the website. Under Settings, the user will be able to set the Automatic Watering Status to On or Off. Future plans include the user being able to deactivate Automatic watering for a set amount of time if they wish.  
+  
+**3.2.15 FR15: Garden to Server Communication**
+>The installed Sensor suite will be able to routinely send information to the server without any interference from the user. The Sensor suite, 
+or more specifically the Raspberry Pi, will have to have internet access to achieve this.  
+  
+**3.2.16 FR16: Server To Garden Communication**
+>For the user to send signals to the Sensor suite, e.g. “Turning Water Off”, the server will have to retrieve relevant connection information to the Raspberry Pi. This includes things like the Host Name, and Port Number that the Pi listens for.  
+  
+**3.2.17 FR17: Notification upon animal detection**
+>When an animal is detected, A notification will be generated. This notification includes the Day and Time of the Detection and the Image data.
+The notification will be presented to the user when they next login.  
+  
+**3.2.18 FR18: Notification upon possible water leak**
+>When a water leak is detected, a notification will be generated and stored. This notification will include the Day and Time the leak was detected, and Why the notification was generated. This notification will be presented to the user upon their next login.  
+   
+**3.2.19 FR19: Detect Water Leak**
+>If the flow meters are detecting the flow of water in the lines but the solenoid valve is registering as off or closed, then something must be wrong in the system. This could mean a break in the waterline, a bad solenoid, or a reverse in polarity for the valves. If this is the case, a notification should be sent out to the user admin(s) requesting them to fix the issue as soon as possible.
+  
+## 3.3    **Use Case Model**
+
+### 3.3.1    **Use Case: UC1 Smrt Grdyn User Access System**
+  
+![General Use Case](https://i.postimg.cc/tCR7Rb15/smrt-grdyn-use-case-drawio.png)
+
+> **Author** – Ryan Anderson  
+>  
+> **Purpose** - This diagram illustrates all the functionality directly available to the user. It does not contain any information about how the rest of the system works.   
+>  
+> **Priority** - This is the general use case of the system from a user perspective. It retains the highest priority for completion upon deployment.  
+>  
+> **Preconditions** - The user will have to have an internet connection, and have the sensor suite installed properly, before all functions in this use case are available. For data within a time range, a set time, e.g. 5 minutes, must have elapsed since the garden has been registered.   
+>  
+> **Post conditions** - The user will have a valid working account, and their installed sensor suite will be registered to their account. There will be at least 1 entry of data from the garden(sensor suite) to the server.   
+>  
+> **Actors** – Human, Client  
+>  
+> **Flow of Events**  
+> **Basic Flow** - The user will register an account, and login. Then the user will register a garden(sensor suite) with their account. Once this is complete, then the user can either view their garden data, or make a control request.  
+>
+> Exceptions - If the garden(sensor suite) is not properly installed, the user will not be able to view their gardens data, or make control requests.   
+  
+### 3.3.2    **Entity Relation: ER1 Smrt Grdyn Entities**
+  
+![Entity Relation](https://i.postimg.cc/Kct3J087/Entity-Relation.png)
+
+> **Author** – Noah Anderson  
+>  
+> **Purpose** - This diagram illustrates how all the entities, or tables, in the database are related to eachother.
+>  
+> **Priority** - This is core to the development of the server. The functionality of the system as a whole depends on maintaining the format, it
+> retains high priority.  
+>  
+> **Preconditions** - These Tables are generated at start up, or updated after that. These tables need no be filled before launch of the server.   
+>  
+> **Post conditions** - These tables and entities will remain filled and stored in the database  
+  
+## 3.4 Database
+>The database uses 7 SQL tables to store data collected from the various hardware sensors as well as user data. These tables are titled as follows: user_information, connection_information, sensor_data, garden_images, registration_request, garden_name, and notification_information. These are illustrated below.
 
 **user_information**
-username | salt | hashed_password | default garden
----|---|---|---
-gardenUser1 | dfv08fv0a8jfvja | 1234 | 1
-GreenFinger123 | ausdgap89g0as | 1111 | 2
+> username | hashed_password | default garden
+> ---|---|---
+> gardenUser1 | 1234 | 1
+> GreenFinger123 | 1111 | 2
+>   
+> This table contains the Unique username, hashed password, and default garden of the user. When the user registers an account, they submit must submit a Unique username, and a plain-text password. Those two values are then passed to the server, and it is then the servers job to generate a salt and hashed password using this information. A 'salt' is a user-specific generated string that gets attached to the password, before the password is hashed. Once the server has generated the salt and hashed password, the username, and hashed password are then saved to this table. When the user logs in the default garden (if one exists) will be automatically selected.
   
-This table contains the Unique username, generated salt, hashed password, and default garden of the user. When the user registers an account, they submit must submit a Unique username, and a plain-text password. Those two values are then passed to the server, and it is then the servers job to generate a salt and hashed password using this information. A 'salt' is a user-specific generated string that gets attached to the password, before the password is hashed. Once the server has generated the salt and hashed password, the username, salt, and hashed password are then saved to this table. When the user logs in the default garden (if one exists) will be automatically selected.
-
-
 **connection_information**
-username | garden_id | host | port | garden_name
---- | --- | --- | --- | ---
-gardenUser1 | 1 | 127.3.14.4 | 69 | my garden
-gardenUser1 | 3 | 10.1.1.197 | 44 | tomatoes
-GreenFinger123 | 2 | 168.12.1.22 | 80 | my garden
-  
-For the server to connect to the raspberry pi, it needs its ip address and the port number it receives information through. The fields host and port, respectively, store these values. Host is a String or VarChar type that will contain the host name, ie the public ip address, of the raspberry pi. Port is a numerical value Int, that will store the port number the the raspberry pi listens for.
-The garden_id field will store a UUID, which is a 128-bit Universally Unique Identifier that is generated by the server upon garden registration.
-The username field will contain a String or VarChar value that represents the unique username the user registered their account with. The garden name represents a user defined name for their garden that is not necessarily unique, and is used when displaying the garden information to the user or when selecting a garden to view on the webpage. 
+> username | garden_id | host | port 
+> --- | --- | --- | --- 
+> gardenUser1 | 1 | 127.3.14.4 | 69 
+> gardenUser1 | 3 | 10.1.1.197 | 44 
+> GreenFinger123 | 2 | 168.12.1.22 | 80 
+>   
+> For the server to connect to the raspberry pi, it needs its ip address and the port number it receives information through. The fields host and port, respectively, store these values. Host is a String or VarChar type that will contain the host name, ie the public ip address, of the raspberry pi. Port is a numerical value Int, that will store the port number the the raspberry pi listens for.  
+> The garden_id field will store a UUID, which is a 128-bit Universally Unique Identifier that is generated by the server upon garden registration.
+> The username field will contain a String or VarChar value that represents the unique username the user registered their account with. 
 
 
 **sensor_data**
-garden_id | timestamp | water_flow | humidity | soil_moisture | temperature | water_active 
----|---|---|---|---|--- | ---
-1 | 010520211500 | 0 | 34 | 15 | 95 | false
-1 | 010520211530 | 10 | 35 | 16 | 92 | true
-3 | 010520211530 | 0 | 30 | 13 | 92 | false
-2 | 010520211500 | 10 | 37 | 14 | 94 | false
-  
-The sensor_data table is the cornerstone of the database. This table stores all the data that is read from the physical sensor suite. The primary key for this table is the garden_id, which stated above is a UUID type. However, due to the feature to search a time range for data, a composite key consisting of the primary key and timestamp will be used to identify entries. The timestamp will be a SQL TIMESTAMP value, which will denote the time the readings were taken. The water_flow field will store a DOUBLE that denotes the amount of water that is used per unit of time e.g. liters per second. The ph_balance will store an INT that denotes the acidity of the soil, using the standard pH scale. The soil moisture field will be a DOUBLE type that will reflect how wet or dry the soil is. The temperature field will also be a DOUBLE type that denotes the local ambient temperature of the garden in Celsius. Lastly the water_active field will be a BOOLEAN type that denotes whether the water is on or off at the time of the reading.  
+> garden_id | timestamp | water_flow | humidity | soil_moisture | temperature | water_active 
+> ---|---|---|---|---|--- | ---
+> 1 | 010520211500 | 0 | 34 | 15 | 95 | false
+> 1 | 010520211530 | 10 | 35 | 16 | 92 | true
+> 3 | 010520211530 | 0 | 30 | 13 | 92 | false
+> 2 | 010520211500 | 10 | 37 | 14 | 94 | false
+>   
+> The sensor_data table is the cornerstone of the database. This table stores all the data that is read from the physical sensor suite. The primary key for this table is the garden_id, which stated above is a UUID type. However, due to the feature to search a time range for data, a composite key consisting of the primary key and timestamp will be used to identify entries. The timestamp will be a SQL TIMESTAMP value, which will denote the time the readings were taken. The water_flow field will store a DOUBLE that denotes the amount of water that is used per unit of time e.g. liters per second. The ph_balance will store an INT that denotes the acidity of the soil, using the standard pH scale. The soil moisture field will be a DOUBLE type that will reflect how wet or dry the soil is. The temperature field will also be a DOUBLE type that denotes the local ambient temperature of the garden in Celsius. Lastly the water_active field will be a BOOLEAN type that denotes whether the water is on or off at the time of the reading.  
   
 
 **garden_images**
-garden_id | timestamp | image_path
----|---|---
-1 | 010520211500 | 1/img1.jpg
-1 | 010520211530 | 1/img2.jpg
-3 | 010520211630 | 3/img1.jpg  
-  
-This table uses the same data type for the garden_id and timestamp that the sensor_data table uses. The image_path field will be a VARCHAR type that denotes the relative file path to an image captured by the animal detection system. This table uses the garden_id as the primary key, and the timestamp for creating a composite key. This table also retains a foreign key relation through the garden_id field.
+> garden_id | timestamp | image_path
+> ---|---|---
+> 1 | 010520211500 | 1/img1.jpg
+> 1 | 010520211530 | 1/img2.jpg
+> 3 | 010520211630 | 3/img1.jpg  
+>   
+> This table uses the same data type for the garden_id and timestamp that the sensor_data table uses. The image_path field will be a VARCHAR type that denotes the relative file path to an image captured by the animal detection system. This table uses the garden_id as the primary key, and the timestamp for creating a composite key. This table also retains a foreign key relation through the garden_id field.
 
 **registration_request**
-registration_id | username | garden_id
---- | --- | ---
-sd80sm90m | greenfinger | 1
-00sks91 | johnSmith | 4  
-  
-This table is designed for user when a user wished to register a garden with their account. The unique registration_id created by the registration request is saved in the registration_id field, and will be a VARCHAR type. The username and garden_id fields are the same type as in the tables above. This table uses a foreign key relation through the garden_id field. Data in this table will be dropped after a set period of time, around 5 minutes. 
+> registration_id | username | garden_id
+> --- | --- | ---
+> sd80sm90m | greenfinger | 1
+> 00sks91 | johnSmith | 4  
+>   
+> This table is designed for user when a user wished to register a garden with their account. The unique registration_id created by the registration request is saved in the registration_id field, and will be a VARCHAR type. The username and garden_id fields are the same type as in the tables above. This table uses a foreign key relation through the garden_id field. Data in this table will be dropped after a set period of time, around 5 minutes. 
 
-This schema uses foreign key relations that are based on some combination of username and garden_id. Because of this, users are restricted to registering with unique usernames. When a table contains the field 'garden_id', that field shall contain a UUID or Universally Unique Identifier. This identifier is a 128-bit unique identifier that is generated by the server. 
-These foreign key relations allow users to have multiple gardens registered to them, and to allow multiple users to be connected to a single garden.
+> This schema uses foreign key relations that are based on some combination of username and garden_id. Because of this, users are restricted to registering with unique usernames. When a table contains the field 'garden_id', that field shall contain a UUID or Universally Unique Identifier. This identifier is a 128-bit unique identifier that is generated by the server. 
+> These foreign key relations allow users to have multiple gardens registered to them, and to allow multiple users to be connected to a single garden.
+  
+**garden_name**
+> garden_id | username | garden_name
+> ---|---|---
+> 1 | JonDoe | Jon's Garden
+> 3 | SarahW | Sarah's Flowers
+>    
+>This table is used when a user registers their garden for the first time. Since UUID's are not human friendly, this system allows users to name a newly registered garden into something memorable. Entries in this table are tracked by the garden_id field, and verified by the username field. 
 
 **notification_information**
-garden_id | timestamp | notification_type
----|---|---
-2 | 20150328233327 |  animal
-1 | 20210913030334 |  water_leak
-
-  The notification_information table contains information for a notification, including which garden it is for, the time the notification triggered, and the type of notification. The garden_id is a foreign key referencing the connection information table. The timestamp is another component of the primary key of each row, and functions the same as the timestamp in the sensor_data table. The notification_type is an enumerated string that describes the type of notification, which is either animal or water_leak, both of which are triggered by the sensor suite. The garden_id and notification_type will be stored as a VARCHAR and the timestamp will be stored as a timestamp data type.
-
-
-![Entity Relation Diagram](https://drive.google.com/uc?export=view&id=1GYyoHwUPj-d8ZUacR04A5j0KD2jAdpj1)
+> garden_id | timestamp | notification_type
+> ---|---|---
+> 2 | 20150328233327 |  animal
+> 1 | 20210913030334 |  water_leak
+>  
+>   The notification_information table contains information for a notification, including which garden it is for, the time the notification triggered, and the type of notification. The garden_id is a foreign key referencing the connection information table. The timestamp is another component of the primary key of each row, and functions the same as the timestamp in the sensor_data table. The notification_type is an enumerated string that describes the type of notification, which is either animal or water_leak, both of which are triggered by the sensor suite. The garden_id and notification_type will be stored as a VARCHAR and the timestamp will be stored as a timestamp data type.
+  
 
 ## 4. **Non-Functional Requirements**
-   ### 4.1 Performance Requirements
-The main performance goals concern the response time when communicating between subsystems. Firstly, there is the communication stemming from the user interacting with the web page. The response time for any user request should not exceed 1 minute. These user requests include requests to display data, to take a data snapshot, to modify user attributes, and to add a new garden. In order to achieve this each connection between subsystems will need to meet performance goals. The response time for the server contacting the sensor suite through the raspberry pi should not exceed 30 seconds. Any query or push to the database from the server should not take longer than 10 seconds. Secondly, the entire system should not be unavailable for extended periods. Specifically, any portion of the online system should not be inaccessible for longer than 1 consecutive hour, and total downtime should not exceed 20 hours in any calendar month.
-   ### 4.2 Safety and Security Requirements
-The main focus of safety and security requirements are with password confidentiality and data integrity. Password data will be secured through a hashing and salting process. Concretely, salts will be added to a password and then it will be passed through the Bcrypt algorithm before being stored in the database. Passwords will not be stored in any other form throughout the system, meaning that plain text passwords can not be exposed through other data security flaws. Passwords will be further protected by constraints on the users passwords. Specifically, passwords must contain at least 8 characters, with at least one uppercase letter, one lower case letter, one symbol, and one number. This makes potential user passwords sufficiently complicated enough to deter brute force attacks.
+### **4.1 Performance Requirements**
+> The main performance goals concern the response time when communicating between subsystems. Firstly, there is the communication stemming from the user interacting with the web page. The response time for any user request should not exceed 1 minute. These user requests include requests to display data, to take a data snapshot, to modify user attributes, and to add a new garden. In order to achieve this each connection between subsystems will need to meet performance goals. The response time for the server contacting the sensor suite through the raspberry pi should not exceed 30 seconds. Any query or push to the database from the server should not take longer than 10 seconds. Secondly, the entire system should not be unavailable for extended periods. Specifically, any portion of the online system should not be inaccessible for longer than 1 consecutive hour, and total downtime should not exceed 20 hours in any calendar month.  
 
-The system will ensure data integrity through database constraints, as well as other protective measures. First, the garden registration process will ensure that both the physical owner of the raspberry pi, as well as the registered user the garden is being registered to, are aware of the registration. The pi will be confirmed by requiring an install package to be downloaded and run as well as the user’s username to be entered into the pi. The user will be required to log into the web page to confirm the registration request initiated by the pi. Together these two constraints ensure that only the pi owner and account owner can register a given garden to a given user. This shows data integrity since it means that invalid garden-user pairings can not be added to the database. Secondly, once a garden has been registered, the garden’s unique id will be stored among other information in the connection_information table. All other data about the garden stored in other tables, such as sensor readings in the sensor_data table, will have a garden_id column which is a foreign key referencing the garden_id column of the connection_information table. This constraint ensures that any other garden-related data added to the database must reference an existing garden. This further ensures data integrity by disallowing extraneous data from being added to the database. Furthermore, this ensures that garden-related data in the database must be retrievable. This is true because the garden_id being referenced must be associated with a real user’s username in the connection_information table since the username comes from the registration process which involves the user logging in to the system. This means that gardens must be associated with an already registered user, meaning that when that user logs in, the system will be able to use their username to look up garden(s) associated with them, and then access any other garden data using the garden_id. Lastly, data uploaded from the raspberry pi will always be accompanied by the unique id generated during the registration process. This ensures that only the pi that went through the registration process can upload data to the database, further ensuring data integrity. 
-   ### 4.3 Software Quality Attributes 
-   #### 4.3.1 Adaptability
-The system will be adaptable in order to be able to function correctly regardless of location, plant choice, or other garden-specific factors. One way this is achieved is though the hardware specifications. The sensors and watering system are flexible to be able to apply to a range of garden sizes. Specifically, the system should function for gardens sized 100 to 300 square feet . Another aspect of adaptability lies in the ability for one user to control multiple garden systems. This allows for further adaptability since one user can have multiple systems and each could be responsible for small gardens or parts of a larger garden. Specifically, the system should support one user having an arbitrary number of gardens registered to them, and each individual garden should maintain the same level of functionality as if the user only had one garden. 
-   #### 4.3.2 Interoperability 
-Interoperability will be important for this system, since several different subsystems will need to communicate with each other in a secure, predictable manner. The subsystems involved will be the webpage, server back end, database, and the sensor suite. Interoperability will be achieved in different ways for each connection between subsystems. The connection from the server to the database will do this through data constraints. The database will receive information locally through the server backend. The database will ensure normalcy through constraints which will ensure that the server can not push invalid or inaccessible data. The server backend will access data in the database locally through SQL queries. The webpage will take in input from the user and go through the server backend locally to request information from either the database or send information to the sensor hardware. Explicitly, the user will obtain or send information first by going through the web page, which will then send requests to the appropriate subsystem through the server backend. Lastly the sensor hardware will communicate with the raspberry pi locally, which will then send HTTP requests to the server backend. The raspberry pi will receive information from the server backend through a Java WebSocket.
+### **4.2 Safety and Security Requirements**  
+> The main focus of safety and security requirements are with password confidentiality and data integrity. Password data will be secured through a hashing and salting process. Concretely, salts will be added to a password and then it will be passed through the Bcrypt algorithm before being stored in the database. Passwords will not be stored in any other form throughout the system, meaning that plain text passwords can not be exposed through other data security flaws. Passwords will be further protected by constraints on the users passwords. Specifically, passwords must contain at least 8 characters, with at least one uppercase letter, one lower case letter, one symbol, and one number. This makes potential user passwords sufficiently complicated enough to deter brute force attacks.  
+>  
+> The system will ensure data integrity through database constraints, as well as other protective measures. First, the garden registration process will ensure that both the physical owner of the raspberry pi, as well as the registered user the garden is being registered to, are aware of the registration. The pi will be confirmed by requiring an install package to be downloaded and run as well as the user’s username to be entered into the pi. The user will be required to log into the web page to confirm the registration request initiated by the pi. Together these two constraints ensure that only the pi owner and account owner can register a given garden to a given user. This shows data integrity since it means that invalid garden-user pairings can not be added to the database. Secondly, once a garden has been registered, the garden’s unique id will be stored among other information in the connection_information table. All other data about the garden stored in other tables, such as sensor readings in the sensor_data table, will have a garden_id column which is a foreign key referencing the garden_id column of the connection_information table. This constraint ensures that any other garden-related data added to the database must reference an existing garden. This further ensures data integrity by disallowing extraneous data from being added to the database. Furthermore, this ensures that garden-related data in the database must be retrievable. This is true because the garden_id being referenced must be associated with a real user’s username in the connection_information table since the username comes from the registration process which involves the user logging in to the system. This means that gardens must be associated with an already registered user, meaning that when that user logs in, the system will be able to use their username to look up garden(s) associated with them, and then access any other garden data using the garden_id. Lastly, data uploaded from the raspberry pi will always be accompanied by the unique id generated during the registration process. This ensures that only the pi that went through the registration process can upload data to the database, further ensuring data integrity.  
+
+### **4.3 Software Quality Attributes**  
+
+### **4.3.1 Adaptability**  
+> The system will be adaptable in order to be able to function correctly regardless of location, plant choice, or other garden-specific factors. One way this is achieved is though the hardware specifications. The sensors and watering system are flexible to be able to apply to a range of garden sizes. Specifically, the system should function for gardens sized 100 to 300 square feet . Another aspect of adaptability lies in the ability for one user to control multiple garden systems. This allows for further adaptability since one user can have multiple systems and each could be responsible for small gardens or parts of a larger garden. Specifically, the system should support one user having an arbitrary number of gardens registered to them, and each individual garden should maintain the same level of functionality as if the user only had one garden.  
+
+### **4.3.2 Interoperability**  
+> Interoperability will be important for this system, since several different subsystems will need to communicate with each other in a secure, predictable manner. The subsystems involved will be the webpage, server back end, database, and the sensor suite. Interoperability will be achieved in different ways for each connection between subsystems. The connection from the server to the database will do this through data constraints. The database will receive information locally through the server back-end. The database will ensure normalcy through constraints which will ensure that the server can not push invalid or inaccessible data. The server back-end will access data in the database locally through SQL queries. The webpage will take in input from the user and go through the server back-end locally to request information from either the database or send information to the sensor hardware. Explicitly, the user will obtain or send information first by going through the web page, which will then send requests to the appropriate subsystem through the server back-end. Lastly the sensor hardware will communicate with the raspberry pi locally, which will then send HTTP requests to the server back-end. The raspberry pi will receive information from the server back-end through a Java WebSocket.
+
+
+
+
+
+
+
+
+
+
+
