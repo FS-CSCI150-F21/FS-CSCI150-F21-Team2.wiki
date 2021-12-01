@@ -3,7 +3,7 @@
 ## Group Members 
 | Team Member | Role |
 ---|---
-| Ryan Anderson | Team Lead, Back-end |
+| Ryan Anderson | Team Lead, Back-end, Front-end |
 | Jose Torres | Embedded Systems |
 | Noah Anderson | Database Schema Engineer, Back-end |
 | Clay Freitas| Front-end |
