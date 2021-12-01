@@ -23,7 +23,7 @@
 >This document will serve as a guide for Clients (Professor)  and Developers (the squad) in understanding what this product offers to users. It >will discern all of the separate but interrelated functionalities, and provide a roadmap for developers to follow while building and\\or maintaining the system.
 
 ### 1.4    **Definitions, Acronyms and Abbreviations**
->**Animal Detection System:** This will refer to the Camera Sensor, OpenCV, and Speaker that is included with the physical devices that are installed at a physical garden.  
+>**Animal Detection System:** This will refer to the Camera Sensor, tensorflow, and Speaker that is included with the physical devices that are installed at a physical garden.  
 >  
 >**Garden**: The term Garden will be used to refer to the sensor suite and raspberry pi that are installed at a physical garden, unless specified >otherwise.
 >  
@@ -74,7 +74,7 @@
 >     * Dependency: FR10
 > * **FR12: Animal Detection**
 >     * Description: The system will be able to detect when an animal crosses the garden border and enters into the garden.
->     * Dependency: Camera Sensor, OpenCV
+>     * Dependency: Camera Sensor, Tensorflow
 > * **FR13: Automatic Watering**
 >     * Description: Using data from the sensors, determine when the water should be on or off to promote best garden health
 >     * Dependency: FR6
