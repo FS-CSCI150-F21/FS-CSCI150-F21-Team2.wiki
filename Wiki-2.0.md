@@ -14,25 +14,25 @@
  Smrt Grdyn is a product that allows a user to remotely track and tend to their gardens health.
 
 ### 1.1 **Purpose**
->The purpose of this document is to document the required functionalities for the Smrt Grdyn Project. This document is for the 0.9 version of the >product. This document covers the main functionalities of the system as a whole, as well as some technical design aspects.
+>The purpose of this document is to document the required functionalities for the Smrt Grdyn Project. This document is for the 0.9 version of the product. This document covers the main functionalities of the system as a whole, as well as some technical design aspects.
 
 ### 1.2  **Product Scope**
->The goal of this system is to allow users to be more informed about the health of their garden. By way of a sensor suite, this system provides >users with a set of data points that contain information about the health and status of their garden. These will be explored more in detail in >later sections. Smrt Grdyn also provides the user with some security and maintenance features, in the way of animal detection and automatic >watering. These will also be explained in more detail in later sections.
+>The goal of this system is to allow users to be more informed about the health of their garden. By way of a sensor suite, this system provides users with a set of data points that contain information about the health and status of their garden. These will be explored more in detail in later sections. Smrt Grdyn also provides the user with some security and maintenance features, in the way of animal detection and automatic watering. These will also be explained in more detail in later sections.
 
 ### 1.3  **Intended Audience and Document Overview**
->This document will serve as a guide for Clients (Professor)  and Developers (the squad) in understanding what this product offers to users. It >will discern all of the separate but interrelated functionalities, and provide a roadmap for developers to follow while building and\\or maintaining the system.
+>This document will serve as a guide for Clients (Professor)  and Developers (the squad) in understanding what this product offers to users. It will discern all of the separate but interrelated functionalities, and provide a roadmap for developers to follow while building and\\or maintaining the system.
 
 ### 1.4    **Definitions, Acronyms and Abbreviations**
 >**Animal Detection System:** This will refer to the Camera Sensor, tensorflow, and Speaker that is included with the physical devices that are installed at a physical garden.  
 >  
 >**Garden**: The term Garden will be used to refer to the sensor suite and raspberry pi that are installed at a physical garden, unless specified >otherwise.
 >  
->**Sensor Suite**: This term will generally refer to  the Water Flow Meter, Humidity Sensor, Soil Moisture Sensor, Temperature Sensor, Water >Control Solenoid, and Raspberry Pi. There is a camera sensor included with all the other sensors, “Sensor Suite” will not be referring to this >unless otherwise specified.  
+>**Sensor Suite**: This term will generally refer to  the Water Flow Meter, Humidity Sensor, Soil Moisture Sensor, Temperature Sensor, Water Control Solenoid, and Raspberry Pi. There is a camera sensor included with all the other sensors, “Sensor Suite” will not be referring to this unless otherwise specified.  
 
 ## 2 **Overall Description**
 
 ### 2.1  **Product Overview**
->Smrt Grdyn is a multi-functional garden monitoring system, designed for use with 100 - 300 sqft gardens. The main functionalities of this product >include: Garden Health Monitoring, Garden Security Monitoring, Automatic Watering. Each of these will be defined in detail later on. This product >can be split into 3 portions, the Client, Server, and Sensor Suite. All the data gathering is done by the physical sensors laid out in the garden, >and are then relayed to the Client(user)  via the server. The sensor suite will be described in detail later on. 
+>Smrt Grdyn is a multi-functional garden monitoring system, designed for use with 100 - 300 sqft gardens. The main functionalities of this product >include: Garden Health Monitoring, Garden Security Monitoring, Automatic Watering. Each of these will be defined in detail later on. This product can be split into 3 portions, the Client, Server, and Sensor Suite. All the data gathering is done by the physical sensors laid out in the garden, and are then relayed to the Client(user)  via the server. The sensor suite will be described in detail later on. 
   
 ![System Overview](https://i.postimg.cc/Nj5MTxk2/overview.png)
   
@@ -105,9 +105,9 @@
 
 
 ### 2.3    **Design and Implementation Constraints**
->For all Diagrams, including Class, System and Use Case, the standard Unified Modeling Language will be used. The User Interface will be a web page built on HTML CSS and Javascript. The “back-end” will be built on an Apache Tomcat server using the Spring Boot framework and the Java programming language. Due to low budget, the server will be locally hosted on a developers computer. Access to the server will be made via a static ip address >and port number. For security purposes, all passwords will be salted and hashed using methods found in the Spring Security Framework. As user >accounts are created using Username instead of emails, unique usernames are required. The server will send information to a physical raspberry pi >board, due to lack of experience with connectivity, the raspberry pi must be reachable via a static ip and port number. 
+>For all Diagrams, including Class, System and Use Case, the standard Unified Modeling Language will be used. The User Interface will be a web page built on HTML CSS and Javascript. The “back-end” will be built on an Apache Tomcat server using the Spring Boot framework and the Java programming language. Due to low budget, the server will be locally hosted on a developers computer. Access to the server will be made via a static ip address and port number. For security purposes, all passwords will be salted and hashed using methods found in the Spring Security Framework. As user accounts are created using Username instead of emails, unique usernames are required. The server will send information to a physical raspberry pi board, due to lack of experience with connectivity, the raspberry pi must be reachable via a static ip and port number. 
 >   
->The garden sensor suite will be connected to a central raspberry pi, per garden. To send and receive the appropriate data, the raspberry pi must >be connected to the internet. Due to the raspberry pi only allowing low power levels for operation, all software on board must make efficient use >of resources. Certain features, eg Animal Detection, will use a higher percentage of resources, thus other functions will have to be designed with >this constraint in mind.  
+>The garden sensor suite will be connected to a central raspberry pi, per garden. To send and receive the appropriate data, the raspberry pi must be connected to the internet. Due to the raspberry pi only allowing low power levels for operation, all software on board must make efficient use of resources. Certain features, eg Animal Detection, will use a higher percentage of resources, thus other functions will have to be designed with this constraint in mind.  
 >  
 >The raspberry pi has a limited number of Input and Output connections, thus scaling use for a larger garden is currently prohibited.
 
@@ -170,7 +170,7 @@
 
 
 **3.1.2.2 Raspberry Pi**
->The main control point of the Physical Components is a Raspberry Pi. All the sensors will feed data to the Pi, and the Pi in turn sends that data >to the server.  
+>The main control point of the Physical Components is a Raspberry Pi. All the sensors will feed data to the Pi, and the Pi in turn sends that data to the server.  
 >Raspberry Pi Model: PI ZERO W BCM2835
 
 **3.1.2.3 Sensors and Raspberry Pi Connectivity**
