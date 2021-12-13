@@ -331,6 +331,36 @@ The notification will be presented to the user when they next login.
 >  
 > **Post conditions** - These tables and entities will remain filled and stored in the database  
   
+### 3.3.3 ***Sequence Diagrams***  
+  
+**Garden Image Sequence Diagram**  
+  
+![Garden Image Sequence](https://i.postimg.cc/c4sCC5my/Garden-Image-Sequence-Diagram.png)  
+  
+**Garden Registration Sequence Diagram**  
+  
+![Garden Registration](https://i.postimg.cc/43hNjCJt/Garden-Registration-Sequence-Diagram.png)  
+  
+**Garden Sensor Sequence Diagram**  
+  
+![Garden Sensor Sequence](https://i.postimg.cc/sXYfDpGg/Garden-Sensor-Sequence-Diagram-1.png)  
+  
+**Notification Sequence Diagram**  
+  
+![Notification Sequence](https://i.postimg.cc/9FJM7t84/Notification-Sequence-Diagram.png)  
+  
+**User Session Sequence Diagram**  
+  
+![User Controller Sequence](https://i.postimg.cc/W3Lbv93y/User-Controller-Sequence-Diagram.png)  
+  
+**User Control Sequence Diagram** 
+   
+![User Control Sequence](https://i.postimg.cc/dV30mkp5/User-Control-Sequence.png)  
+  
+**User Registration Sequence Diagram**  
+  
+![User Registration Sequence](https://i.postimg.cc/MpLpsZ8q/User-Registration-Controller-Sequence-Diagram.png)
+
 ## 3.4 Database
 >The database uses 7 SQL tables to store data collected from the various hardware sensors as well as user data. These tables are titled as follows: user_information, connection_information, sensor_data, garden_images, registration_request, garden_name, and notification_information. These are illustrated below.
 
