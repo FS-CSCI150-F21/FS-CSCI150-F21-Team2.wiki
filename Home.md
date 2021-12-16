@@ -219,23 +219,23 @@
 > The Raspberry Pi 4B is running the latest bullseye release of Raspberry Pi OS Lite. This is a headless version of Embedded Debian Linux, allowing processing power to be used by the SMRT GRDYN program instead of sharing it with graphical user interface and unnecessary bloatware. 
 >
 > Below are the list of required packages:
-| Required Package | 
-| --- |
 
-| Adafruit-Blinka |
-| Adafruit-GPIO |
-| Adafruit-PlatformDetect |
-| Adafruit-PureIO |
-| adafruit-circuitpython-ads1x15 |
-| adafruit-circuitpython-busdevice |
-| adafruit-circuitpython-dht |
-| pip |
-| pyftdi |
-| pyserial |
-| pyusb |
-| setuptools |
-| six |
-| wheel |
+| Required Packages                | Version |
+|----------------------------------|---------|
+| Adafruit-Blinka                  | 6.15.0  |
+| Adafruit-GPIO                    | 1.0.3   |
+| Adafruit-PlatformDetect          | 3.17.2  |
+| Adafruit-PureIO                  | 1.1.9   |
+| adafruit-circuitpython-ads1x15   | 2.2.10  |
+| adafruit-circuitpython-busdevice | 5.1.1   |
+| adafruit-circuitpython-dht       | 3.7.0   |
+| pip                              | 21.1.2  |
+| pyftdi                           | 0.53.3  |
+| pyserial                         | 3.5     |
+| pyusb                            | 1.2.1   |
+| setuptools                       | 57.0.0  |
+| six                              | 1.15.0  |
+| wheel                            | 0.36.2  |
 
 **3.1.3.2 Server**  
 > The server is set up as a RESTful API. This means that it can accommodate: PUT, POST, GET, and DELETE functions.  
