@@ -375,7 +375,7 @@ The notification will be presented to the user when they next login.
 
 > **Author** – Jose Maciel Torres 
 >  
-> **Purpose** - This diagram illustrates all the functionality for the lower level systems, (hardware interfacing), once a control command from the server reaches the Reaches the Raspberry Pi or periodic posts are made.
+> **Purpose** - This diagram illustrates all the functionality for the lower level systems, (hardware interfacing), once a control command from the server reaches the Raspberry Pi or periodic posts are made to the server.
 >  
 > **Priority** - Retains highest priority to allow proper functionality and proper data gathering.
 >  
