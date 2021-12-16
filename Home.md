@@ -152,16 +152,16 @@
 ### 3.1.2 **Hardware Interfaces**
 
 **3.1.2.1 Sensors**
-> An embedded Linux system (Raspberry Pi Zero W) will be used to control several IO (inputs and outputs) of the system to either collect data using sensors for our database or control the water valve for watering. The following is a list of the sensor suite used for the project:  
+> An embedded Linux system (Raspberry Pi 4B) will be used to control several IO (inputs and outputs) of the system to either collect data using sensors for our database or control the water valve for watering. The following is a list of the sensor suite used for the project:  
 >
-> * Camera: 5MP RASPBERRY PI CAMERA
+> * Camera: Standard USB Webcam
 > * Captured Images are JPG images
 > * Water Control Valve: PLASTIC WATER SOLENOID VALVE
 > * Signals are On/Off
 > * Water Flow Sensor: WATER FLOW SENSOR YF-B3
 > * Measure Flow in Liters/Second
 > * This is a hall-effect sensor and is another analog device that will send information about how fast the water is going through the water lines.
-> * Temperature Sensor: DS18B20 Temperature Sensor
+> * Temperature Sensor: DHT22 temperature-humidity sensor
 > * Measures ambient temperature in Celsius
 > * This specific sensor uses a one-wire data transmission model which the Raspberry Pi supports.
 > * Soil Moisture Sensor: Capacitive Soil Moisture Sensor Module
@@ -171,7 +171,7 @@
 
 **3.1.2.2 Raspberry Pi**
 >The main control point of the Physical Components is a Raspberry Pi. All the sensors will feed data to the Pi, and the Pi in turn sends that data to the server.  
->Raspberry Pi Model: PI ZERO W BCM2835
+>Raspberry Pi Model: PI 4 B
 
 **3.1.2.3 Sensors and Raspberry Pi Connectivity**
 > All Sensors in the physical sensor suite will be transmitting data to the Raspberry Pi. The Raspberry Pi in turn will take readings of the sensors in given time intervals.
@@ -271,7 +271,7 @@ with it the garden Id, and time submitted with the notification.
 >The Animal detection system will be able to visually detect when an animal has crossed the garden threshold. Upon detection, the system should capture and save an image to the server. Then a notification will be sent to the user. Future plans of this feature include the ability for the user to manually turn animal detection off when they enter their own garden.  
   
 **3.2.13 FR13: Automatic Watering**
->A solenoid valve will be used to open and close a way for water to travel through the water lines. To add some safeguards to the system, the water flow meters will be used in series with the solenoid valves.   
+>The Automatic Watering Detection system will be able to tell when the garden needs to be watered by using a capacitive soil moisture sensor to retrieve the current moisture level of the soil in the garden. A solenoid valve will be used to open and close a way for water to travel through the water lines. To add some safeguards to the system, the water flow meters will be used in series with the solenoid valves.   
    
 **3.2.14 FR14: User Controlled Watering**
 >When the User does not want the Water to be controlled by the system, they will have the option to turn it off. This will be done through the user’s account on the website. Under Settings, the user will be able to set the Automatic Watering Status to On or Off. Future plans include the user being able to deactivate Automatic watering for a set amount of time if they wish.  
@@ -292,7 +292,10 @@ The notification will be presented to the user when they next login.
    
 **3.2.19 FR19: Detect Water Leak**
 >If the flow meters are detecting the flow of water in the lines but the solenoid valve is registering as off or closed, then something must be wrong in the system. This could mean a break in the waterline, a bad solenoid, or a reverse in polarity for the valves. If this is the case, a notification should be sent out to the user admin(s) requesting them to fix the issue as soon as possible.
-  
+ 
+**3.2.20 FR20: Warning System**
+>The Warning System will be used in conjunction with Animal Detection and Leak Detection. If anything wrong is detected from the garden from the previous systems mentioned, a light and loud speaker will be activated, cycling through specific patterns depending on the warning. 
+ 
 ## 3.3    **Use Case Model**
 
 ### 3.3.1    **Use Case: UC1 Smrt Grdyn User Access System**
