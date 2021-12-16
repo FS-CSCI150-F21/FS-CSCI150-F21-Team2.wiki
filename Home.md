@@ -369,7 +369,27 @@ The notification will be presented to the user when they next login.
 >
 > Exceptions - If the garden(sensor suite) is not properly installed, the user will not be able to view their gardens data, or make control requests.   
   
-### 3.3.2    **Entity Relation: ER1 Smrt Grdyn Entities**
+### 3.3.2    **Use Case: UC2 Smrt Grdyn Raspberry Pi Peripheral Access**
+  
+![Low Level Use Case](https://i.postimg.cc/1t8p6Z3S/rpiusecase.png)
+
+> **Author** – Jose Maciel Torres 
+>  
+> **Purpose** - This diagram illustrates all the functionality for the lower level systems, (hardware interfacing), once a control command from the server reaches the Reaches the Raspberry Pi or periodic posts are made.
+>  
+> **Priority** - Retains highest priority to allow proper functionality and proper data gathering.
+>  
+> **Preconditions** - All peripherals must be properly working with no damages. Garden registration must be completed successfully prior to expected operation.
+>  
+> **Post conditions** - Correct data will be gathered and sent to the server for user display. Sensors will be activated or deactivated depending of executed command from the server or sensor values.
+>  
+> **Actors** – Client, Server 
+>  
+> **Flow of Events**  
+> **Basic Flow** - Once a command is received, the Raspberry Pi interfaces with the peripherals according to the feature operations. Watering will activate the solenoid, ata gathering will access the data of most sensors, and animal detection will interface with the warning devices.  
+> 
+
+### 3.3.3    **Entity Relation: ER1 Smrt Grdyn Entities**
   
 ![Entity Relation](https://i.postimg.cc/Kct3J087/Entity-Relation.png)
 
@@ -384,7 +404,7 @@ The notification will be presented to the user when they next login.
 >  
 > **Post conditions** - These tables and entities will remain filled and stored in the database  
   
-### 3.3.3 ***Sequence Diagrams***  
+### 3.3.4 ***Sequence Diagrams***  
   
 **Garden Image Sequence Diagram**  
   
