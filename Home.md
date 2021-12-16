@@ -192,16 +192,14 @@
 > All Sensors in the physical sensor suite will be transmitting data to the Raspberry Pi. The Raspberry Pi in turn will take readings of the sensors in given time intervals.
 > Some of the sensors will require an Analog Input on the board like the water flow meter. To accomplish this, an additional ADC IC Chip like the ADS1115 will be used by connecting it to the I2C bus on the board. The I2C bus can also be used to expand the digital IO of the board.  
 
-**3.1.2.4 User Input to Raspberry Pi**  
-
-**3.1.2.5 Raspberry Pi and Server Connectivity**
+**3.1.2.4 Raspberry Pi and Server Connectivity**
 > The raspberry pi is required to be connected to the internet. When required, the Raspberry Pi will submit HTTP Requests to the Server. For the Reverse Connection, the Raspberry Pi will be required to be connected via a Static IP address and Reserved Port. 
 
-**3.1.2.6 Hardware Schematic**
+**3.1.2.5 Hardware Schematic**
 > Below is the final electrical schematic that was designed using the electrical feature in Fusion 360
 > ![Electrical Schematic](https://i.postimg.cc/k5ybs0jy/schematic.png)  
 
-**3.1.2.7 Supporting Passive Components**
+**3.1.2.6 Supporting Passive Components**
 > Several passive components are required to allow proper functionality of the devices.
 > * MOSFET Switching Circuit: Pulldown Resistor
 > A high value resistor of at least 10kΩ is required at the gate of the RFP30N06LE N-Channel MOSFET to prevent a floating voltage when the gate is not activated. The resistor is high enough value that when the control signal at the gate is set to logic level high, it is able to activate the MOSFET.
@@ -209,15 +207,35 @@
 > It is required to place a resistor at the gate in series with the control signal coming from the Raspberry Pi to protect it from reverse current. Because of the properties of a MOSFET, it acts as a capacitor and has the possibility holding charge until the gate is activated, sinking all the accumulated charge to the gate. Since the Raspberry Pi uses 3.3V logic levels and supports up to 16mA current draw at the GPIO, Ohm's Law can be used to calculate the resistor value required. That can be seen below:
 > ![equation](https://bit.ly/3F5dSRW)
 > * Power Electronics: Logic Level Switcher
-> 
+> Since the Raspberry Pi uses 3.3V logic levels and the MOSFET gate requires 5V for optimal operation, it is possible to use another transistor to make this possible. More specifically, the Bi-Directional SparkFun Logic Level Converter uses several BSS138 transistors to achieve this. In order to avoid this, a transistor with RDSon of minimum 2.5V is required but are several times more expensive and harder to find.
 > * Power Electronics: Buck Convertors
->
+> There are several components that work at different voltages. The Solenoid and Light require 12V, the Raspberry Pi requires 5V input power and the Logic Level Shifter also requires 5V at one of the rails. For this reason, there are 2 voltage convertors that step down the voltage from 12V. This enables the system to have only one central power supply of 12V/2A.
 > * DHT22: Pull-up Resistor
->
+> To ensure the output signal from the DHT22 is being read correctly by the Raspberry Pi, a pull-up resistor. This makes it easier to determine a logic level change at the input of the Raspberry Pi.
 
 ### 3.1.3    **Software Interfaces**
 
 **3.1.3.1 Raspberry Pi**  
+> The Raspberry Pi 4B is running the latest bullseye release of Raspberry Pi OS Lite. This is a headless version of Embedded Debian Linux, allowing processing power to be used by the SMRT GRDYN program instead of sharing it with graphical user interface and unnecessary bloatware. 
+>
+> Below are the list of required packages:
+| Required Package | 
+| --- |
+
+| Adafruit-Blinka |
+| Adafruit-GPIO |
+| Adafruit-PlatformDetect |
+| Adafruit-PureIO |
+| adafruit-circuitpython-ads1x15 |
+| adafruit-circuitpython-busdevice |
+| adafruit-circuitpython-dht |
+| pip |
+| pyftdi |
+| pyserial |
+| pyusb |
+| setuptools |
+| six |
+| wheel |
 
 **3.1.3.2 Server**  
 > The server is set up as a RESTful API. This means that it can accommodate: PUT, POST, GET, and DELETE functions.  
