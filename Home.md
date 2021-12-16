@@ -386,7 +386,7 @@ The notification will be presented to the user when they next login.
 > **Actors** – Client, Server 
 >  
 > **Flow of Events**  
-> **Basic Flow** - Once a command is received, the Raspberry Pi interfaces with the peripherals according to the feature operations. Watering will activate the solenoid, ata gathering will access the data of most sensors, and animal detection will interface with the warning devices.  
+> **Basic Flow** - Once a command is received, the Raspberry Pi interfaces with the peripherals according to the feature operations. Watering will activate the solenoid, data gathering will access the data of most sensors, and animal detection will interface with the warning devices.  
 > 
 
 ### 3.3.3    **Entity Relation: ER1 Smrt Grdyn Entities**
