@@ -88,10 +88,10 @@
 >     * Description: Allow the server to send certain control signals to the physical garden sensor suite.
 >     * Dependency: FR5
 > * **FR17: Notification upon animal detection**
->     * Description:  Upon animal detection, a notification will be sent to the user.
+>     * Description:  Upon animal detection, a notification will be sent to the user and warning peripherals will be activated at the garden.
 >     * Dependency: FR12, FR15
 > * **FR18: Notification upon possible water leak**
->     * Description: Upon detection of a possible water leak, a notification will be sent to the user.
+>     * Description: Upon detection of a possible water leak, a notification will be sent to the user and warning peripherals will be activated at the garden. 
 >     * Dependency: FR19
 > * **FR19: Detect Water Leak**
 >     * Description: Using the Garden Health information submitted to the server, determine if the soil moisture level is rising while the water is turned off
@@ -152,22 +152,37 @@
 ### 3.1.2 **Hardware Interfaces**
 
 **3.1.2.1 Sensors**
-> An embedded Linux system (Raspberry Pi 4B) will be used to control several IO (inputs and outputs) of the system to either collect data using sensors for our database or control the water valve for watering. The following is a list of the sensor suite used for the project:  
+> An embedded Linux system (Raspberry Pi 4B) will be used to control several IO (inputs and outputs) of the system to either collect data using sensors for our database, warn users of potential threats or control the water valve for watering. The following is a list of the sensor suite used for the project:  
 >
 > * Camera: Standard USB Webcam
 > * Captured Images are JPG images
-> * Water Control Valve: PLASTIC WATER SOLENOID VALVE
-> * Signals are On/Off
+> * Connected to the USB port on the Raspberry Pi 4B and accessed with usbstream.
+>
+> * Water Control Valve: 12V PLASTIC WATER SOLENOID VALVE
+> * Digital control signals are On/Off
+> * Since the Raspberry Pi utilizes 3.3V logic levels for all inputs and outputs, the sensor is activated using a MOSFET Switching circuit to provide the 12V signal required to energize the solenoid. The low voltage circuit is protected with a flyback diode to protect against voltage spikes produced by the inductive load.
+>
 > * Water Flow Sensor: WATER FLOW SENSOR YF-B3
 > * Measure Flow in Liters/Second
 > * This is a hall-effect sensor and is another analog device that will send information about how fast the water is going through the water lines.
-> * Temperature Sensor: DHT22 temperature-humidity sensor
-> * Measures ambient temperature in Celsius
-> * This specific sensor uses a one-wire data transmission model which the Raspberry Pi supports.
+>
+> * Temperature/Humidity Sensor: DHT22 
+> * Measures ambient temperature in Celsius and relative Humidity in Percentage 
+> * This specific sensor uses a one-wire data transmission model similar to half-duplex UART. A Pulse Width Modulation (PWM) enabled pin on the Raspberry Pi must be used because of the speed of data transfer
+> ![DHT22 Protocol Timing](https://i.postimg.cc/G2syk4sZ/dht22-am2302-rht03-timing-2.jpg) 
+> ![DHT22 Data Breakdown](https://i.postimg.cc/W3DMX9xY/dht22protocol.png) 
+>
 > * Soil Moisture Sensor: Capacitive Soil Moisture Sensor Module
-> * Measure Soil Moisture in “bars”, one bar is equal in strength to the pressure of one atmosphere
-> * A capacitive sensor, on the other hand, measures the change in capacitance, meaning it depends on a dielectric material in between two conducting plates
-
+> * The sensor returns analog values depending on the soil moisture. Assuming linearity, this is translated into percentage of moisture in the garden from dry to very wet.
+> * This capacitive sensor doesn't have exposed electrodes. It doesn't directly measure the amount of moisture in the soil, it instead measures changes in capacitance or the changes the dielectric medium in the middle of the capacitive sensor. Instead of directly measuring the moisture, it measures the ions dissolved in the moisture. Concentration of ions are affected by several different factor like adding fertilizer which will decrease the resistance of the soil.
+>
+> * Warning Light: G4 LED Bulb 1.5W AC/DC 12V Bi-Pin Base Light
+> * Digital control signals are On/Off
+> * Since the Raspberry Pi utilizes 3.3V logic levels for all inputs and outputs, the sensor is activated using a MOSFET Switching circuit to provide the 12V signal required to energize the light. A flyback diode is NOT required for this because it is a resistive load.
+>
+> * Warning Speaker: EK2148 3V Active Buzzer
+> * Digital control signals are On/Off
+> * Generates a frequency to activate a piezoelectric buzzer that produces a loud continuous tone. To produce a louder sound, a larger input voltage can be placed on the device that is within operating range its specifications.
 
 **3.1.2.2 Raspberry Pi**
 >The main control point of the Physical Components is a Raspberry Pi. All the sensors will feed data to the Pi, and the Pi in turn sends that data to the server.  
