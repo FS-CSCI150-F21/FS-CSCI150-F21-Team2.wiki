@@ -197,6 +197,23 @@
 **3.1.2.5 Raspberry Pi and Server Connectivity**
 > The raspberry pi is required to be connected to the internet. When required, the Raspberry Pi will submit HTTP Requests to the Server. For the Reverse Connection, the Raspberry Pi will be required to be connected via a Static IP address and Reserved Port. 
 
+**3.1.2.6 Hardware Schematic**
+> Below is the final electrical schematic that was designed using the electrical feature in Fusion 360
+> ![Electrical Schematic](https://i.postimg.cc/k5ybs0jy/schematic.png)  
+
+**3.1.2.7 Supporting Passive Components**
+> Several passive components are required to allow proper functionality of the devices.
+> * MOSFET Switching Circuit: Pulldown Resistor
+> A high value resistor of at least 10kΩ is required at the gate of the RFP30N06LE N-Channel MOSFET to prevent a floating voltage when the gate is not activated. The resistor is high enough value that when the control signal at the gate is set to logic level high, it is able to activate the MOSFET.
+> * MOSFET Switching Circuit: Current Limiting Resistor
+> It is required to place a resistor at the gate in series with the control signal coming from the Raspberry Pi to protect it from reverse current. Because of the properties of a MOSFET, it acts as a capacitor and has the possibility holding charge until the gate is activated, sinking all the accumulated charge to the gate. Since the Raspberry Pi uses 3.3V logic levels and supports up to 16mA current draw at the GPIO, Ohm's Law can be used to calculate the resistor value required. That can be seen below:
+> ![equation](https://bit.ly/3F5dSRW)
+> * Power Electronics: Logic Level Switcher
+> 
+> * Power Electronics: Buck Convertors
+>
+> * DHT22: Pull-up Resistor
+>
 
 ### 3.1.3    **Software Interfaces**
 
